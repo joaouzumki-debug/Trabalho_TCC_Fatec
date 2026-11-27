@@ -1,0 +1,2801 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZELO+ | Cuidados Pessoais com Segurança e Confiança</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome para ícones acessíveis e claros -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            zelo: {
+              teal: '#2A6F7B',
+              tealDark: '#235D67',
+              tealLight: '#3B8996',
+              petrol: '#0D2227',
+              petrolCard: '#132F36',
+              petrolBorder: '#1E4650',
+              cream: '#FDE49E',
+              creamHover: '#FCE08B',
+              mint: '#88C9D4',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos base e acessibilidade (RNF04 / RNF05) */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #2A6F7B;
+      color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Botão destaque Creme conforme protótipo Fig. 8, 9, 10 */
+    .btn-cream {
+      background-color: #FDE49E;
+      color: #132F36;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .btn-cream:hover {
+      background-color: #FCE08B;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -4px rgba(253, 228, 158, 0.35);
+    }
+    .btn-cream:active {
+      transform: translateY(0);
+    }
+
+    /* Inputs grandes e arredondados para fácil leitura e toque (RNF05) */
+    .input-pill {
+      border-radius: 9999px;
+      padding: 0.9rem 1.4rem;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+    .input-pill:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(253, 228, 158, 0.55);
+    }
+
+    /* Inputs do painel escuro (Fig. 11) */
+    .input-dark {
+      background-color: #132F36;
+      border: 1.5px solid #244F5A;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 0.85rem 1.1rem;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+    .input-dark:focus {
+      outline: none;
+      border-color: #88C9D4;
+      box-shadow: 0 0 0 3px rgba(136, 201, 212, 0.2);
+    }
+    .input-dark::placeholder {
+      color: #7FA3AC;
+    }
+
+    /* Card de Categoria no Painel Cliente (Fig. 11) */
+    .cat-card {
+      background-color: #132F36;
+      border: 2px solid #1E4650;
+      border-radius: 20px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .cat-card:hover {
+      border-color: #88C9D4;
+      transform: translateY(-2px);
+    }
+    .cat-card.active {
+      border-color: #88C9D4;
+      background-color: #183C45;
+      box-shadow: 0 0 0 3px rgba(136, 201, 212, 0.25);
+    }
+
+    /* Abas em pílula (Fig. 11) */
+    .tab-pill {
+      background-color: #132F36;
+      color: #CFE2E6;
+      border-radius: 9999px;
+      padding: 0.65rem 1.35rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      border: 1px solid #1E4650;
+    }
+    .tab-pill:hover {
+      background-color: #1A3E47;
+      color: #FFFFFF;
+    }
+    .tab-pill.active {
+      background-color: #88C9D4;
+      color: #0D2227;
+      border-color: #88C9D4;
+      font-weight: 700;
+    }
+
+    /* Animação suave de entrada de view */
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scrollbar customizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0D2227;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A6F7B;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-zelo-cream selection:text-zelo-petrol">
+
+  <!-- BARRA DE DEMONSTRAÇÃO ACADÊMICA (Para banca / apresentação FATEC Botucatu) -->
+  <div class="bg-zelo-petrol border-b border-zelo-petrolBorder text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-zelo-mint">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-zelo-cream text-zelo-petrol">P.I. ADS II • FATEC Botucatu</span>
+        <span class="hidden md:inline text-slate-300">Ambiente Interativo de Demonstração (Dados locais em Botucatu-SP)</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-slate-400 hidden sm:inline">Acesso rápido banca:</span>
+        <button onclick="quickDemoLogin('cliente')" class="px-3 py-1 rounded-full bg-zelo-petrolCard hover:bg-zelo-teal text-white border border-zelo-teal transition text-xs font-semibold">
+          <i class="fa-solid fa-user-heart mr-1 text-zelo-cream"></i> Entrar como Cliente
+        </button>
+        <button onclick="quickDemoLogin('profissional')" class="px-3 py-1 rounded-full bg-zelo-petrolCard hover:bg-zelo-teal text-white border border-zelo-teal transition text-xs font-semibold">
+          <i class="fa-solid fa-user-nurse mr-1 text-zelo-mint"></i> Entrar como Profissional
+        </button>
+        <button onclick="resetDemoData()" title="Restaurar dados iniciais da demonstração" class="px-2.5 py-1 rounded-full bg-red-950/60 hover:bg-red-900 text-red-200 border border-red-800/60 transition text-xs">
+          <i class="fa-solid fa-rotate-left"></i> Resetar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CABEÇALHO GLOBAL (Fiel às Figuras 8, 9, 10 e 11) -->
+  <header class="bg-zelo-tealDark/95 backdrop-blur-md sticky top-0 z-40 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo ZELO+ com ícone vetorial de cuidado familiar + cruz -->
+      <a href="#" onclick="navigateTo('home'); return false;" class="flex items-center gap-2 group focus:outline-none">
+        <div class="flex items-center select-none">
+          <span class="font-display font-extrabold text-3xl tracking-tight text-zelo-cream">ZEL</span>
+          <div class="relative w-9 h-9 mx-0.5 flex items-center justify-center">
+            <!-- Círculo do O com silhueta familiar -->
+            <svg viewBox="0 0 44 44" class="w-9 h-9 text-zelo-cream" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="22" r="15" stroke="currentColor" stroke-width="3.5"/>
+              <!-- Pessoa adulta / idoso -->
+              <circle cx="16.5" cy="16" r="2.7" fill="currentColor"/>
+              <path d="M12.5 29V22.5C12.5 20.8 13.8 19.5 15.5 19.5H17.5C19.2 19.5 20.5 20.8 20.5 22.5V29" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <!-- Criança / pessoa assistida -->
+              <circle cx="24" cy="19.5" r="2.1" fill="currentColor"/>
+              <path d="M21.5 29V24.5C21.5 23.3 22.5 22.3 23.7 22.3H24.3C25.5 22.3 26.5 23.3 26.5 24.5V29" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Sinal de + (Saúde / Zelo+) -->
+              <path d="M36 9V17M32 13H40" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-base font-medium text-white/90">
+        <a href="#servicos" onclick="goHomeSection('servicos'); return false;" class="hover:text-zelo-cream transition py-2">Serviços</a>
+        <a href="#como-funciona" onclick="goHomeSection('como-funciona'); return false;" class="hover:text-zelo-cream transition py-2">Como funciona</a>
+        <a href="#seguranca" onclick="goHomeSection('seguranca'); return false;" class="hover:text-zelo-cream transition py-2">Segurança & LGPD</a>
+        <a href="#para-profissionais" onclick="goHomeSection('para-profissionais'); return false;" class="hover:text-zelo-cream transition py-2">Para profissionais</a>
+      </nav>
+
+      <!-- Ações do Usuário (Dinâmico: Entrar vs Meu painel) -->
+      <div class="flex items-center gap-3" id="header-auth-area">
+        <!-- Preenchido via JS -->
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-zelo-petrol border-t border-white/10 px-4 pt-3 pb-5 space-y-2">
+      <a href="#servicos" onclick="goHomeSection('servicos'); toggleMobileMenu(); return false;" class="block py-2.5 px-3 rounded-xl text-white hover:bg-zelo-petrolCard font-medium">Serviços</a>
+      <a href="#como-funciona" onclick="goHomeSection('como-funciona'); toggleMobileMenu(); return false;" class="block py-2.5 px-3 rounded-xl text-white hover:bg-zelo-petrolCard font-medium">Como funciona</a>
+      <a href="#seguranca" onclick="goHomeSection('seguranca'); toggleMobileMenu(); return false;" class="block py-2.5 px-3 rounded-xl text-white hover:bg-zelo-petrolCard font-medium">Segurança & LGPD</a>
+      <a href="#para-profissionais" onclick="goHomeSection('para-profissionais'); toggleMobileMenu(); return false;" class="block py-2.5 px-3 rounded-xl text-white hover:bg-zelo-petrolCard font-medium">Para profissionais</a>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL (SPA) -->
+  <main id="app-root" class="flex-grow">
+    <!-- Renderizado dinamicamente conforme a rota atual -->
+  </main>
+
+  <!-- RODAPÉ INSTITUCIONAL & LGPD -->
+  <footer class="bg-zelo-petrol border-t border-zelo-petrolBorder text-slate-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="font-display font-extrabold text-2xl text-zelo-cream">ZELO+</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-zelo-petrolCard text-zelo-mint border border-zelo-petrolBorder">Cuidado Verificado</span>
+          </div>
+          <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+            Plataforma de intermediação de cuidados pessoais que conecta famílias a cuidadores de idosos, babás, técnicos de enfermagem e acompanhantes hospitalares com verificação rigorosa de identidade, antecedentes e registros profissionais.
+          </p>
+          <p class="text-xs text-slate-500 mt-4">
+            Projeto Integrador (P.I. ADS II) — Faculdade de Tecnologia de Botucatu (FATEC Botucatu) • 2026.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-3 text-sm uppercase tracking-wider">Categorias de Cuidado</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="#" onclick="startQuickOrderWithCategory('Serviços para idosos'); return false;" class="hover:text-zelo-cream transition">Cuidadores de Idosos</a></li>
+            <li><a href="#" onclick="startQuickOrderWithCategory('Cuidados infantis'); return false;" class="hover:text-zelo-cream transition">Babás e Cuidados Infantis</a></li>
+            <li><a href="#" onclick="startQuickOrderWithCategory('Acompanhante hospitalar'); return false;" class="hover:text-zelo-cream transition">Acompanhante Hospitalar</a></li>
+            <li><a href="#" onclick="startQuickOrderWithCategory('Cuidados especiais'); return false;" class="hover:text-zelo-cream transition">Cuidados Especiais / Enfermagem</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold mb-3 text-sm uppercase tracking-wider">Segurança e Privacidade</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="#seguranca" onclick="goHomeSection('seguranca'); return false;" class="hover:text-zelo-cream transition">Verificação de Documentos e COREN</a></li>
+            <li><a href="#" onclick="openLgpdModal(); return false;" class="hover:text-zelo-cream transition">Política de Privacidade (LGPD)</a></li>
+            <li><a href="#" onclick="openLgpdModal(); return false;" class="hover:text-zelo-cream transition">Tratamento de Dados Sensíveis</a></li>
+            <li><span class="text-xs text-zelo-mint"><i class="fa-solid fa-shield-halved mr-1"></i> Encarregado (DPO): dpo@zeloplus.com.br</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-zelo-petrolBorder mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p>© 2026 ZELO+ Tecnologia em Cuidados Pessoais. Todos os direitos reservados.</p>
+        <p>Conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL GENÉRICO REUTILIZÁVEL (Chat, Avaliação, Detalhes Profissional, LGPD, Recuperar Senha) -->
+  <div id="modal-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div id="modal-container" class="bg-zelo-petrolCard border border-zelo-petrolBorder rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl text-white p-6 sm:p-8 relative fade-in">
+      <!-- Conteúdo do modal injetado via JS -->
+    </div>
+  </div>
+
+  <!-- BANNER DE COOKIES / LGPD (Conformidade Seção 6) -->
+  <div id="lgpd-cookie-banner" class="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-md bg-zelo-petrol border border-zelo-mint/40 rounded-2xl p-5 shadow-2xl z-40 hidden">
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-zelo-teal/30 flex items-center justify-center text-zelo-cream shrink-0 mt-0.5">
+        <i class="fa-solid fa-user-shield text-lg"></i>
+      </div>
+      <div>
+        <h4 class="font-bold text-white text-sm">Privacidade desde o Projeto (LGPD)</h4>
+        <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+          O ZELO+ utiliza armazenamento local essencial para manter sua sessão segura e proteger dados sensíveis de saúde conforme a Lei nº 13.709/2018.
+        </p>
+        <div class="flex items-center gap-2 mt-3">
+          <button onclick="acceptLgpdCookies()" class="btn-cream px-4 py-1.5 rounded-full text-xs">Concordar e continuar</button>
+          <button onclick="openLgpdModal()" class="px-3 py-1.5 rounded-full text-xs text-zelo-mint hover:underline">Saiba mais</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST / NOTIFICAÇÃO FLUTUANTE (Substitui alert() conforme diretrizes) -->
+  <div id="toast-container" class="fixed top-24 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- LÓGICA DA APLICAÇÃO (Modelagem de Dados + Fluxos Cliente e Profissional) -->
+  <script>
+    /**
+     * ============================================================================
+     * BANCO DE DADOS EM MEMÓRIA / LOCALSTORAGE (Fiel ao Modelo Físico - Seção 3.1)
+     * Entidades: USUARIO, CLIENTE, PROFISSIONAL, CATEGORIA, CERTIFICACAO,
+     *            PEDIDO, OPORTUNIDADE, COMPRA_OPORTUNIDADE, CONTRATACAO,
+     *            AVALIACAO, MENSAGEM
+     * ============================================================================
+     */
+    const STORAGE_KEY = 'zelo_plus_db_v1';
+
+    const CATEGORIES = [
+      {
+        id: 1,
+        nome: 'Serviços para idosos',
+        descricao: 'Acompanhamento diário, auxílio no banho, medicação, mobilidade e companhia humanizada.',
+        iconSvg: `<svg viewBox="0 0 64 64" class="w-12 h-12 text-zelo-petrol" fill="currentColor">
+          <circle cx="24" cy="16" r="5.5"/>
+          <path d="M16 48V30c0-3.3 2.7-6 6-6h4c3.3 0 6 2.7 6 6v18h-4V33h-8v15h-4z"/>
+          <circle cx="42" cy="19" r="5"/>
+          <path d="M35 48V32c0-2.8 2.2-5 5-5h4c2.8 0 5 2.2 5 5v16h-4V35h-6v13h-4z"/>
+          <path d="M31 32v16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`,
+        faIcon: 'fa-person-cane'
+      },
+      {
+        id: 2,
+        nome: 'Cuidados infantis',
+        descricao: 'Babás verificadas, recreação educativa, rotina alimentar e acompanhamento escolar.',
+        iconSvg: `<svg viewBox="0 0 64 64" class="w-12 h-12 text-zelo-petrol" fill="currentColor">
+          <circle cx="34" cy="24" r="6"/>
+          <path d="M25 50V36c0-3.3 2.7-6 6-6h6c3.3 0 6 2.7 6 6v14h-4V38h-10v12h-4z"/>
+          <circle cx="19" cy="16" r="5"/>
+          <path d="M19 21v15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>`,
+        faIcon: 'fa-baby-carriage'
+      },
+      {
+        id: 3,
+        nome: 'Acompanhante hospitalar',
+        descricao: 'Apoio integral em internações, pós-operatório, consultas e exames médicos.',
+        iconSvg: `<svg viewBox="0 0 64 64" class="w-12 h-12 text-zelo-petrol" fill="none" stroke="currentColor" stroke-width="4">
+          <circle cx="32" cy="32" r="20"/>
+          <path d="M32 22v20M22 32h20" stroke-linecap="round"/>
+        </svg>`,
+        faIcon: 'fa-hospital-user'
+      },
+      {
+        id: 4,
+        nome: 'Cuidados especiais',
+        descricao: 'Atendimento adaptado para PcD, TEA (Autismo), Alzheimer e reabilitação domiciliar.',
+        iconSvg: `<svg viewBox="0 0 64 64" class="w-12 h-12">
+          <g fill="#F59E0B">
+            <circle cx="16" cy="32" r="7"/><circle cx="32" cy="28" r="8"/><circle cx="48" cy="32" r="7"/>
+          </g>
+          <g fill="#78350F">
+            <circle cx="16" cy="32" r="3.5"/><circle cx="32" cy="28" r="4"/><circle cx="48" cy="32" r="3.5"/>
+          </g>
+          <path d="M16 39v11M32 36v14M48 39v11" stroke="#15803D" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+        faIcon: 'fa-hand-holding-heart'
+      },
+      {
+        id: 5,
+        nome: 'Outros',
+        descricao: 'Fisioterapia domiciliar, fonoaudiologia, curativos e bem-estar em casa.',
+        iconSvg: `<svg viewBox="0 0 64 64" class="w-12 h-12 text-zelo-petrol" fill="currentColor">
+          <circle cx="20" cy="32" r="5"/>
+          <circle cx="32" cy="32" r="5"/>
+          <circle cx="44" cy="32" r="5"/>
+        </svg>`,
+        faIcon: 'fa-ellipsis'
+      }
+    ];
+
+    // Estado inicial realista para demonstração em Botucatu-SP
+    function getInitialDatabase() {
+      return {
+        currentUser: null, // { id_usuario, perfilAtivo: 'cliente' | 'profissional' }
+        pendingQuickOrder: null, // Dados pré-preenchidos da Home
+        usuarios: [
+          {
+            id_usuario: 1,
+            nome: 'Helena Martins',
+            email: 'helena.martins@email.com',
+            telefone: '(14) 99742-1890',
+            senha_hash: 'sha256$9f86d081884c7d659a2feaa0c55ad015',
+            cpf: '384.912.458-10',
+            data_cadastro: '2026-08-14',
+            status: 'ativo',
+            tipo_inicial: 'cliente',
+            endereco: 'Rua Amando de Barros, 1420 - Centro',
+            cidade: 'Botucatu',
+            cep: '18600-000',
+            lgpd_consentimento: true,
+            lgpd_data: '2026-08-14 10:22'
+          },
+          {
+            id_usuario: 2,
+            nome: 'Mariana Costa Silva',
+            email: 'mariana.enf@zeloplus.com.br',
+            telefone: '(14) 99611-3304',
+            senha_hash: 'sha256$4b227777d4dd1fc61c6f884f48641d02',
+            cpf: '412.789.328-55',
+            data_cadastro: '2026-07-02',
+            status: 'ativo',
+            tipo_inicial: 'profissional',
+            endereco: 'Vila dos Lavradores',
+            cidade: 'Botucatu',
+            cep: '18609-080',
+            lgpd_consentimento: true,
+            lgpd_data: '2026-07-02 15:40'
+          },
+          {
+            id_usuario: 3,
+            nome: 'Carlos Eduardo Almeida',
+            email: 'carlos.cuidador@zeloplus.com.br',
+            telefone: '(14) 99815-7721',
+            senha_hash: 'sha256$7902699be42c8a8e46fbbb4501726517',
+            cpf: '298.541.608-22',
+            data_cadastro: '2026-07-19',
+            status: 'ativo',
+            tipo_inicial: 'profissional',
+            endereco: 'Jardim Paraíso',
+            cidade: 'Botucatu',
+            cep: '18610-200',
+            lgpd_consentimento: true,
+            lgpd_data: '2026-07-19 09:12'
+          },
+          {
+            id_usuario: 4,
+            nome: 'Juliana Ribeiro Santos',
+            email: 'juliana.baba@zeloplus.com.br',
+            telefone: '(14) 99788-4019',
+            senha_hash: 'sha256$2c26b46b68ffc68ff99b453c1d304134',
+            cpf: '356.104.888-91',
+            data_cadastro: '2026-08-01',
+            status: 'ativo',
+            tipo_inicial: 'profissional',
+            endereco: 'Rubião Júnior',
+            cidade: 'Botucatu',
+            cep: '18618-000',
+            lgpd_consentimento: true,
+            lgpd_data: '2026-08-01 14:05'
+          },
+          {
+            id_usuario: 5,
+            nome: 'Fernanda Oliveira Lima',
+            email: 'fernanda.especial@zeloplus.com.br',
+            telefone: '(14) 99650-9912',
+            senha_hash: 'sha256$e3b0c44298fc1c149afbf4c8996fb924',
+            cpf: '391.225.748-04',
+            data_cadastro: '2026-08-10',
+            status: 'ativo',
+            tipo_inicial: 'profissional',
+            endereco: 'Centro',
+            cidade: 'Botucatu',
+            cep: '18600-150',
+            lgpd_consentimento: true,
+            lgpd_data: '2026-08-10 11:30'
+          }
+        ],
+        profissionais: [
+          {
+            id_profissional: 101,
+            id_usuario: 2,
+            titulo: 'Técnica de Enfermagem & Cuidadora Sênior',
+            descricao_perfil: '8 anos de experiência em cuidados domiciliares de idosos acamados, pós-operatório, administração de medicamentos e acompanhamento no Hospital das Clínicas (HCFMB).',
+            cidade_atuacao: 'Botucatu',
+            raio_atendimento: 20,
+            status_verificacao: 'Aprovado',
+            especialidades: ['Serviços para idosos', 'Acompanhante hospitalar', 'Cuidados especiais'],
+            valor_hora: 'R$ 38/hora ou R$ 220/plantão 12h',
+            moedas_saldo: 120,
+            certificacoes: [
+              { tipo: 'COREN-SP Técnico de Enfermagem', numero_registro: 'COREN-SP 1.482.910', orgao_emissor: 'COREN-SP', status: 'Verificado' },
+              { tipo: 'Antecedentes Criminais (SSP/PF)', numero_registro: 'VALIDADO-2026', orgao_emissor: 'Secretaria Seg. Pública', status: 'Verificado' }
+            ]
+          },
+          {
+            id_profissional: 102,
+            id_usuario: 3,
+            titulo: 'Cuidador de Idosos & Acompanhante Hospitalar',
+            descricao_perfil: 'Formação técnica em gerontologia e primeiros socorros. Paciência, pontualidade e experiência com pacientes com Alzheimer e Parkinson.',
+            cidade_atuacao: 'Botucatu',
+            raio_atendimento: 15,
+            status_verificacao: 'Aprovado',
+            especialidades: ['Serviços para idosos', 'Acompanhante hospitalar'],
+            valor_hora: 'R$ 32/hora ou R$ 190/diária',
+            moedas_saldo: 85,
+            certificacoes: [
+              { tipo: 'Curso Técnico Cuidador de Idosos (240h)', numero_registro: 'CERT-SENAC-8841', orgao_emissor: 'SENAC Botucatu', status: 'Verificado' },
+              { tipo: 'Antecedentes Criminais (SSP/PF)', numero_registro: 'VALIDADO-2026', orgao_emissor: 'Polícia Federal', status: 'Verificado' }
+            ]
+          },
+          {
+            id_profissional: 103,
+            id_usuario: 4,
+            titulo: 'Babá e Recreadora Infantil com Primeiros Socorros',
+            descricao_perfil: 'Pedagoga em formação, especialista em primeira infância (0 a 6 anos), introdução alimentar e curso de Lei Lucas (primeiros socorros infantis).',
+            cidade_atuacao: 'Botucatu',
+            raio_atendimento: 15,
+            status_verificacao: 'Aprovado',
+            especialidades: ['Cuidados infantis', 'Outros'],
+            valor_hora: 'R$ 30/hora',
+            moedas_saldo: 90,
+            certificacoes: [
+              { tipo: 'Certificação Primeiros Socorros Lei Lucas', numero_registro: 'APHL-2026-339', orgao_emissor: 'Cruz Vermelha', status: 'Verificado' },
+              { tipo: 'Antecedentes Criminais (SSP/PF)', numero_registro: 'VALIDADO-2026', orgao_emissor: 'Secretaria Seg. Pública', status: 'Verificado' }
+            ]
+          },
+          {
+            id_profissional: 104,
+            id_usuario: 5,
+            titulo: 'Terapeuta e Cuidadora Especializada (TEA & PcD)',
+            descricao_perfil: 'Atendimento humanizado para crianças e adultos neurodivergentes (TEA), acompanhamento terapêutico escolar e domiciliar em Botucatu.',
+            cidade_atuacao: 'Botucatu',
+            raio_atendimento: 25,
+            status_verificacao: 'Aprovado',
+            especialidades: ['Cuidados especiais', 'Cuidados infantis', 'Serviços para idosos'],
+            valor_hora: 'R$ 42/hora',
+            moedas_saldo: 110,
+            certificacoes: [
+              { tipo: 'Especialização em ABA e Cuidados TEA', numero_registro: 'UNESP-EXT-9012', orgao_emissor: 'UNESP Botucatu', status: 'Verificado' },
+              { tipo: 'Antecedentes Criminais (SSP/PF)', numero_registro: 'VALIDADO-2026', orgao_emissor: 'Polícia Federal', status: 'Verificado' }
+            ]
+          }
+        ],
+        pedidos: [
+          {
+            id_pedido: 5001,
+            id_cliente: 1,
+            categoria: 'Serviços para idosos',
+            data_atendimento: '2026-11-18',
+            horario: '08:00',
+            frequencia: 'Semanal',
+            cep: '18600-000',
+            cidade: 'Botucatu',
+            periodo: 'Manhã',
+            tipo_publicacao: 'Solicitar serviço',
+            descricao: 'Minha mãe tem 82 anos, precisa de ajuda no banho matinal, preparo do café e controle dos remédios das 8h e das 12h.',
+            data_solicitacao: '2026-11-12',
+            status: 'Em negociação'
+          },
+          {
+            id_pedido: 5002,
+            id_cliente: 1,
+            categoria: 'Acompanhante hospitalar',
+            data_atendimento: '2026-11-05',
+            horario: '19:00',
+            frequencia: 'Uma vez',
+            cep: '18618-687',
+            cidade: 'Botucatu',
+            periodo: 'Noite',
+            tipo_publicacao: 'Solicitar serviço',
+            descricao: 'Acompanhamento noturno pós-cirurgia ortopédica no Hospital das Clínicas de Botucatu.',
+            data_solicitacao: '2026-11-02',
+            status: 'Concluído'
+          }
+        ],
+        oportunidades: [
+          {
+            id_oportunidade: 9001,
+            id_pedido: 5001,
+            id_profissional: 101, // Mariana
+            contato_liberado: true,
+            custo_moedas: 15,
+            data_disponibilizacao: '2026-11-12',
+            proposta_enviada: 'Olá Helena! Sou técnica de enfermagem com COREN ativo em Botucatu. Tenho disponibilidade nas manhãs da semana. Podemos alinhar os detalhes?'
+          },
+          {
+            id_oportunidade: 9002,
+            id_pedido: 5001,
+            id_profissional: 102, // Carlos
+            contato_liberado: false,
+            custo_moedas: 15,
+            data_disponibilizacao: '2026-11-12',
+            proposta_enviada: null
+          },
+          {
+            id_oportunidade: 9003,
+            id_pedido: 5002,
+            id_profissional: 101,
+            contato_liberado: true,
+            custo_moedas: 20,
+            data_disponibilizacao: '2026-11-02',
+            proposta_enviada: 'Plantão noturno confirmado no HCFMB.'
+          }
+        ],
+        contratacoes: [
+          {
+            id_contratacao: 7001,
+            id_pedido: 5002,
+            id_profissional: 101,
+            data_inicio: '2026-11-05',
+            horario: '19:00',
+            recorrencia: 'Uma vez (Plantão 12h)',
+            valor_acordado: 220.00,
+            status: 'Concluída'
+          }
+        ],
+        avaliacoes: [
+          {
+            id_avaliacao: 3001,
+            id_contratacao: 7001,
+            id_profissional: 101,
+            autor_nome: 'Helena Martins',
+            nota: 5,
+            comentario: 'Excelente profissional! Muito atenciosa, pontual e cuidadosa durante todo o plantão no hospital. Recomendo de olhos fechados.',
+            data_avaliacao: '2026-11-06'
+          },
+          {
+            id_avaliacao: 3002,
+            id_contratacao: 0,
+            id_profissional: 102,
+            autor_nome: 'Roberto S. (Botucatu)',
+            nota: 5,
+            comentario: 'O Carlos cuidou do meu pai com muito respeito e paciência. Documentação toda verificada pelo ZELO+.',
+            data_avaliacao: '2026-10-28'
+          },
+          {
+            id_avaliacao: 3003,
+            id_contratacao: 0,
+            id_profissional: 103,
+            autor_nome: 'Camila P. (Botucatu)',
+            nota: 5,
+            comentario: 'Juliana é maravilhosa com crianças! Minha filha adorou as brincadeiras educativas.',
+            data_avaliacao: '2026-10-30'
+          },
+          {
+            id_avaliacao: 3004,
+            id_contratacao: 0,
+            id_profissional: 104,
+            autor_nome: 'Patrícia M. (Botucatu)',
+            nota: 5,
+            comentario: 'Profissional extremamente preparada para lidar com crianças no espectro autista. Fez toda diferença aqui em casa.',
+            data_avaliacao: '2026-11-01'
+          }
+        ],
+        mensagens: [
+          {
+            id_mensagem: 1,
+            id_pedido: 5001,
+            remetente_id: 2,
+            remetente_nome: 'Mariana Costa Silva (Profissional)',
+            conteudo: 'Olá Helena! Vi seu pedido para cuidados matinais em Botucatu. Tenho experiência com controle medicamentoso e banho assistido. Podemos conversar sobre os dias da semana?',
+            data_envio: '12/11 às 14:20'
+          },
+          {
+            id_mensagem: 2,
+            id_pedido: 5001,
+            remetente_id: 1,
+            remetente_nome: 'Helena Martins (Cliente)',
+            conteudo: 'Oi Mariana! Que ótimo que seu COREN já está verificado aqui na plataforma. Preciso para segundas, quartas e sextas das 8h às 12h.',
+            data_envio: '12/11 às 14:35'
+          }
+        ]
+      };
+    }
+
+    // Carrega ou inicializa o estado
+    let db = loadDatabase();
+    let currentRoute = 'home'; // 'home' | 'login' | 'register' | 'dashboard'
+    let clientActiveTab = 'novo-pedido'; // 'novo-pedido' | 'meus-pedidos' | 'profissionais' | 'minha-conta'
+    let proActiveTab = 'oportunidades'; // 'oportunidades' | 'atendimentos' | 'certificacoes'
+    let selectedCategoryOrder = 'Serviços para idosos';
+    let selectedOrderMode = 'Solicitar serviço'; // 'Publicar vaga' | 'Solicitar serviço'
+    let registerRole = 'cliente'; // 'cliente' | 'profissional'
+    let filterProCategory = 'Todas';
+
+    function loadDatabase() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          return JSON.parse(raw);
+        }
+      } catch (e) {
+        console.warn('Erro ao ler localStorage:', e);
+      }
+      const initial = getInitialDatabase();
+      saveDatabase(initial);
+      return initial;
+    }
+
+    function saveDatabase(data = db) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {
+        console.warn('Erro ao salvar localStorage:', e);
+      }
+    }
+
+    function resetDemoData() {
+      db = getInitialDatabase();
+      saveDatabase(db);
+      currentRoute = 'home';
+      showToast('Dados iniciais da demonstração restaurados!', 'success');
+      renderApp();
+    }
+
+    // ============================================================================
+    // FUNÇÕES AUXILIARES & CÁLCULOS DO MODELO (Atributo derivado nota_media, etc.)
+    // ============================================================================
+    function getProfissionalNotaMedia(id_profissional) {
+      const avals = db.avaliacoes.filter(a => a.id_profissional === id_profissional);
+      if (avals.length === 0) return { media: '5.0', total: 0 };
+      const soma = avals.reduce((acc, item) => acc + Number(item.nota), 0);
+      return {
+        media: (soma / avals.length).toFixed(1),
+        total: avals.length
+      };
+    }
+
+    function getUsuarioById(id_usuario) {
+      return db.usuarios.find(u => u.id_usuario === id_usuario);
+    }
+
+    function getProfissionalByUserId(id_usuario) {
+      return db.profissionais.find(p => p.id_usuario === id_usuario);
+    }
+
+    function getProfissionalById(id_profissional) {
+      return db.profissionais.find(p => p.id_profissional === id_profissional);
+    }
+
+    function maskCPF(value) {
+      return value
+        .replace(/\D/g, '')
+        .slice(0, 11)
+        .replace(/(\d{3})(\d)/, '$1.$2')
+        .replace(/(\d{3})(\d)/, '$1.$2')
+        .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    }
+
+    function maskCEP(value) {
+      return value
+        .replace(/\D/g, '')
+        .slice(0, 8)
+        .replace(/(\d{5})(\d)/, '$1-$2');
+    }
+
+    function autoFillCityByCep(cepInput, cityInputId) {
+      const clean = cepInput.replace(/\D/g, '');
+      const cityEl = document.getElementById(cityInputId);
+      if (!cityEl) return;
+      if (clean.startsWith('1860') || clean.startsWith('1861')) {
+        cityEl.value = 'Botucatu';
+      } else if (clean.startsWith('1870')) {
+        cityEl.value = 'Avaré';
+      } else if (clean.startsWith('1855')) {
+        cityEl.value = 'Boituva';
+      } else if (clean.startsWith('01')) {
+        cityEl.value = 'São Paulo';
+      } else if (clean.length === 8 && !cityEl.value) {
+        cityEl.value = 'Botucatu';
+      }
+    }
+
+    function formatDateBR(isoDate) {
+      if (!isoDate) return 'A combinar';
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    // Notificação Toast elegante (sem alert())
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-emerald-950 border-emerald-500 text-emerald-100',
+        error: 'bg-red-950 border-red-500 text-red-100',
+        info: 'bg-zelo-petrol border-zelo-cream text-white'
+      };
+      const icons = {
+        success: 'fa-circle-check text-emerald-400',
+        error: 'fa-circle-exclamation text-red-400',
+        info: 'fa-shield-heart text-zelo-cream'
+      };
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border shadow-2xl text-sm font-medium fade-in ${styles[type] || styles.info}`;
+      toast.innerHTML = `
+        <i class="fa-solid ${icons[type] || icons.info} text-lg shrink-0"></i>
+        <span class="flex-1 leading-snug">${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    // ============================================================================
+    // NAVEGAÇÃO E AUTENTICAÇÃO (RF01, RF02, RF03, RF04)
+    // ============================================================================
+    function navigateTo(route) {
+      currentRoute = route;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderApp();
+    }
+
+    function goHomeSection(sectionId) {
+      if (currentRoute !== 'home') {
+        currentRoute = 'home';
+        renderApp();
+        setTimeout(() => {
+          const el = document.getElementById(sectionId);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 80);
+      } else {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function quickDemoLogin(role) {
+      if (role === 'cliente') {
+        db.currentUser = { id_usuario: 1, perfilAtivo: 'cliente' };
+        clientActiveTab = 'novo-pedido';
+        showToast('Conectado como Helena Martins (Perfil Cliente - Botucatu)', 'success');
+      } else {
+        db.currentUser = { id_usuario: 2, perfilAtivo: 'profissional' };
+        proActiveTab = 'oportunidades';
+        showToast('Conectado como Mariana Costa Silva (Técnica Enfermagem COREN Verificado)', 'success');
+      }
+      saveDatabase();
+      navigateTo('dashboard');
+    }
+
+    function switchActiveProfile() {
+      if (!db.currentUser) return;
+      const user = getUsuarioById(db.currentUser.id_usuario);
+      const novoPerfil = db.currentUser.perfilAtivo === 'cliente' ? 'profissional' : 'cliente';
+
+      // Garante que exista registro na tabela PROFISSIONAL caso o usuário alterne (RF03)
+      if (novoPerfil === 'profissional' && !getProfissionalByUserId(user.id_usuario)) {
+        db.profissionais.push({
+          id_profissional: Date.now(),
+          id_usuario: user.id_usuario,
+          titulo: 'Profissional de Cuidados Pessoais',
+          descricao_perfil: 'Profissional cadastrado na plataforma ZELO+. Envie suas certificações para ativar o selo verificado.',
+          cidade_atuacao: user.cidade || 'Botucatu',
+          raio_atendimento: 15,
+          status_verificacao: 'Aprovado',
+          especialidades: ['Serviços para idosos', 'Cuidados infantis'],
+          valor_hora: 'R$ 35/hora',
+          moedas_saldo: 50,
+          certificacoes: [
+            { tipo: 'Identidade e CPF Validados', numero_registro: user.cpf, orgao_emissor: 'Receita Federal', status: 'Verificado' }
+          ]
+        });
+      }
+
+      db.currentUser.perfilAtivo = novoPerfil;
+      saveDatabase();
+      showToast(`Perfil alternado para: ${novoPerfil === 'cliente' ? 'Cliente (Contratante)' : 'Profissional (Prestador)'}`, 'info');
+      navigateTo('dashboard');
+    }
+
+    function logoutUser() {
+      db.currentUser = null;
+      saveDatabase();
+      showToast('Você saiu da sua conta com segurança.', 'info');
+      navigateTo('home');
+    }
+
+    // ============================================================================
+    // RENDERIZAÇÃO DO CABEÇALHO DINÂMICO
+    // ============================================================================
+    function renderHeader() {
+      const area = document.getElementById('header-auth-area');
+      if (!db.currentUser) {
+        area.innerHTML = `
+          <button onclick="navigateTo('login')" class="btn-cream px-6 py-2.5 rounded-full text-sm sm:text-base shadow-md">
+            Entrar
+          </button>
+          <button onclick="toggleMobileMenu()" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-xl bg-white/10 text-white hover:bg-white/20">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        `;
+      } else {
+        const user = getUsuarioById(db.currentUser.id_usuario);
+        const isCliente = db.currentUser.perfilAtivo === 'cliente';
+        area.innerHTML = `
+          <button onclick="switchActiveProfile()" title="Alternar entre visão Cliente e Profissional (RF03)" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-zelo-petrol/80 hover:bg-zelo-petrol text-zelo-mint border border-zelo-mint/30 text-xs font-semibold transition">
+            <i class="fa-solid fa-repeat"></i>
+            <span>Modo: ${isCliente ? 'Cliente' : 'Profissional'}</span>
+          </button>
+          <button onclick="navigateTo('dashboard')" class="btn-cream px-5 py-2.5 rounded-full text-sm sm:text-base shadow-md flex items-center gap-2">
+            <i class="fa-solid ${isCliente ? 'fa-house-medical' : 'fa-briefcase-medical'}"></i>
+            <span>Meu painel</span>
+          </button>
+          <button onclick="logoutUser()" title="Sair da conta" class="p-2.5 rounded-full bg-white/10 hover:bg-red-500/80 text-white transition" aria-label="Sair">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+          <button onclick="toggleMobileMenu()" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-xl bg-white/10 text-white">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        `;
+      }
+    }
+
+    // ============================================================================
+    // TELA 1: HOME PAGE (Fiel à Fig. 10 + Estrutura Marketplace GetNinjas)
+    // ============================================================================
+    function renderHome() {
+      const totalPros = db.profissionais.length;
+      return `
+        <div class="fade-in">
+          <!-- HERO SECTION (Idêntica à Figura 10 do documento) -->
+          <section class="bg-gradient-to-b from-zelo-tealDark via-zelo-teal to-[#2D7784] py-12 sm:py-20 px-4 sm:px-6 lg:px-8 border-b-2 border-zelo-cream/40">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              
+              <!-- Coluna Esquerda: Promessa de Valor e Selos de Confiança -->
+              <div class="lg:col-span-7 space-y-6">
+                <p class="text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-zelo-cream/90">
+                  CUIDADO EM CASA, COM QUEM FOI VERIFICADO
+                </p>
+
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.12] text-zelo-cream">
+                  Encontre quem vai cuidar de quem você ama, antes de abrir a porta.
+                </h1>
+
+                <p class="text-base sm:text-lg text-white/95 max-w-2xl leading-relaxed">
+                  O ZELO+ conecta você a cuidadores de idosos, babás, técnicos de enfermagem e acompanhantes hospitalares da sua região. Nenhum perfil aparece aqui sem checagem de documentos, antecedentes e certificações.
+                </p>
+
+                <!-- Botões Principais -->
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                  <button onclick="openRegisterWithRole('cliente')" class="btn-cream px-8 py-4 rounded-full text-base sm:text-lg shadow-lg">
+                    Criar minha conta
+                  </button>
+                  <button onclick="openRegisterWithRole('profissional')" class="bg-white hover:bg-slate-100 text-zelo-petrol font-bold px-8 py-4 rounded-full text-base sm:text-lg shadow-lg transition">
+                    Sou profissional
+                  </button>
+                </div>
+
+                <!-- 3 Selos de Confiança (Fig. 10) -->
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-3 text-sm sm:text-base text-white/95 font-medium">
+                  <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-shield-check text-zelo-cream text-lg"></i>
+                    <span>Perfis verificados</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-lock text-zelo-cream text-lg"></i>
+                    <span>Senha protegida</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <i class="fa-regular fa-star text-zelo-cream text-lg"></i>
+                    <span>Avaliação após cada atendimento</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Coluna Direita: Card Branco "O que você procura?" (Fig. 10) -->
+              <div class="lg:col-span-5">
+                <div class="bg-white text-zelo-petrol rounded-[28px] p-6 sm:p-8 shadow-2xl border border-white/60">
+                  <h2 class="font-display font-extrabold text-2xl text-zelo-petrol mb-5">
+                    O que você procura?
+                  </h2>
+
+                  <form onsubmit="handleQuickOrderSubmit(event)" class="space-y-4">
+                    <div>
+                      <label for="quick-category" class="block text-sm font-bold text-slate-700 mb-1.5">
+                        Tipo de cuidado
+                      </label>
+                      <div class="relative">
+                        <select id="quick-category" class="w-full appearance-none bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-base font-medium text-zelo-petrol focus:outline-none focus:border-zelo-teal focus:ring-2 focus:ring-zelo-teal/20">
+                          ${CATEGORIES.map(c => `<option value="${c.nome}">${c.nome}</option>`).join('')}
+                        </select>
+                        <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label for="quick-cep" class="block text-sm font-bold text-slate-700 mb-1.5">
+                        CEP do atendimento
+                      </label>
+                      <input
+                        id="quick-cep"
+                        type="text"
+                        inputmode="numeric"
+                        placeholder="18600-000"
+                        value="18600-000"
+                        oninput="this.value = maskCEP(this.value)"
+                        required
+                        class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-base text-zelo-petrol placeholder-slate-400 focus:outline-none focus:border-zelo-teal focus:ring-2 focus:ring-zelo-teal/20"
+                      />
+                    </div>
+
+                    <div>
+                      <label for="quick-date" class="block text-sm font-bold text-slate-700 mb-1.5">
+                        Quando
+                      </label>
+                      <input
+                        id="quick-date"
+                        type="date"
+                        value="2026-11-20"
+                        required
+                        class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3.5 text-base text-zelo-petrol focus:outline-none focus:border-zelo-teal focus:ring-2 focus:ring-zelo-teal/20"
+                      />
+                    </div>
+
+                    <button type="submit" class="w-full btn-cream py-4 rounded-full text-base sm:text-lg shadow-md mt-2">
+                      Montar meu pedido
+                    </button>
+
+                    <p class="text-xs text-slate-500 text-center leading-relaxed pt-1">
+                      Você entra ou cria a conta no próximo passo e o pedido já vem preenchido.
+                    </p>
+                  </form>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- SEÇÃO SERVIÇOS / CATEGORIAS (Estilo GetNinjas adaptado ao ZELO+) -->
+          <section id="servicos" class="bg-zelo-petrol py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+              <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                  <span class="text-xs font-bold tracking-[0.18em] uppercase text-zelo-mint">SERVIÇOS ESPECIALIZADOS</span>
+                  <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
+                    Categorias de cuidado pessoal verificadas
+                  </h2>
+                </div>
+                <p class="text-slate-300 text-sm sm:text-base max-w-md">
+                  Escolha a especialidade que sua família precisa. Todos os profissionais passam por checagem documental obrigatória (RN03).
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+                ${CATEGORIES.map(cat => `
+                  <div onclick="startQuickOrderWithCategory('${cat.nome}')" class="group bg-zelo-petrolCard hover:bg-[#173A43] border border-zelo-petrolBorder hover:border-zelo-cream rounded-3xl p-6 cursor-pointer transition-all flex flex-col justify-between">
+                    <div>
+                      <div class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center mb-5 shadow-md group-hover:scale-105 transition-transform">
+                        ${cat.iconSvg}
+                      </div>
+                      <h3 class="font-display font-bold text-lg text-white group-hover:text-zelo-cream transition">
+                        ${cat.nome}
+                      </h3>
+                      <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+                        ${cat.descricao}
+                      </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-bold text-zelo-cream">
+                      <span>Solicitar orçamento</span>
+                      <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Destaque de Profissionais Verificados em Botucatu -->
+              <div class="mt-16 bg-zelo-petrolCard border border-zelo-petrolBorder rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                  <div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                      <i class="fa-solid fa-circle-check"></i> ${totalPros} Profissionais Verificados em Botucatu-SP
+                    </span>
+                    <h3 class="font-display font-bold text-2xl text-white mt-2">Conheça alguns cuidadores aprovados na região</h3>
+                  </div>
+                  <button onclick="openCatalogFromHome()" class="btn-cream px-5 py-2.5 rounded-full text-sm self-start sm:self-auto">
+                    Ver catálogo completo
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  ${db.profissionais.map(pro => {
+                    const user = getUsuarioById(pro.id_usuario);
+                    const rating = getProfissionalNotaMedia(pro.id_profissional);
+                    return `
+                      <div class="bg-zelo-petrol border border-zelo-petrolBorder rounded-2xl p-5 flex flex-col justify-between">
+                        <div>
+                          <div class="flex items-start justify-between gap-2">
+                            <div class="w-12 h-12 rounded-2xl bg-zelo-teal text-zelo-cream font-display font-extrabold text-lg flex items-center justify-center">
+                              ${user.nome.split(' ').map(n => n[0]).slice(0,2).join('')}
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-zelo-cream/15 text-zelo-cream">
+                              <i class="fa-solid fa-star text-zelo-cream"></i> ${rating.media} (${rating.total})
+                            </span>
+                          </div>
+                          <h4 class="font-bold text-white text-base mt-3">${user.nome}</h4>
+                          <p class="text-xs text-zelo-mint font-medium mt-0.5">${pro.titulo}</p>
+                          <div class="mt-3 space-y-1">
+                            ${pro.certificacoes.map(cert => `
+                              <div class="text-xs text-emerald-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-badge-check shrink-0"></i>
+                                <span class="truncate">${cert.tipo}</span>
+                              </div>
+                            `).join('')}
+                          </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                          <span><i class="fa-solid fa-location-dot text-zelo-cream mr-1"></i> ${pro.cidade_atuacao}</span>
+                          <button onclick="openProDetailsModal(${pro.id_profissional})" class="text-zelo-cream font-bold hover:underline">Ver perfil</button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SEÇÃO COMO FUNCIONA (Modelo Marketplace GetNinjas adaptado - Seção 1 e 3.3) -->
+          <section id="como-funciona" class="bg-zelo-petrolCard py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-zelo-petrolBorder">
+            <div class="max-w-7xl mx-auto">
+              <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold tracking-[0.18em] uppercase text-zelo-cream">SIMPLES, RÁPIDO E TRANSPARENTE</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
+                  Como o ZELO+ funciona para sua família
+                </h2>
+                <p class="text-slate-300 mt-3 text-base">
+                  Inspirado na agilidade dos grandes marketplaces de serviços, mas projetado com camadas extras de verificação e proteção para o ambiente familiar.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Passo 1 -->
+                <div class="bg-zelo-petrol border border-zelo-petrolBorder rounded-3xl p-8 relative">
+                  <div class="w-12 h-12 rounded-2xl bg-zelo-cream text-zelo-petrol font-display font-extrabold text-xl flex items-center justify-center mb-6">
+                    1
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-white mb-3">Descreva o cuidado necessário</h3>
+                  <p class="text-slate-300 text-sm leading-relaxed">
+                    Informe a categoria (idosos, infantil, hospitalar ou especial), período, frequência e localização. Seu telefone e endereço ficam ocultos nesta etapa.
+                  </p>
+                </div>
+
+                <!-- Passo 2 -->
+                <div class="bg-zelo-petrol border border-zelo-petrolBorder rounded-3xl p-8 relative">
+                  <div class="w-12 h-12 rounded-2xl bg-zelo-cream text-zelo-petrol font-display font-extrabold text-xl flex items-center justify-center mb-6">
+                    2
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-white mb-3">Receba contato de verificados</h3>
+                  <p class="text-slate-300 text-sm leading-relaxed">
+                    Nosso motor de matching notifica apenas profissionais aprovados na sua região. Os interessados liberam o contato e enviam propostas diretamente pelo chat.
+                  </p>
+                </div>
+
+                <!-- Passo 3 -->
+                <div class="bg-zelo-petrol border border-zelo-petrolBorder rounded-3xl p-8 relative">
+                  <div class="w-12 h-12 rounded-2xl bg-zelo-cream text-zelo-petrol font-display font-extrabold text-xl flex items-center justify-center mb-6">
+                    3
+                  </div>
+                  <h3 class="font-display font-bold text-xl text-white mb-3">Agende e avalie o atendimento</h3>
+                  <p class="text-slate-300 text-sm leading-relaxed">
+                    Combine valores e horários sem intermediários. Após o atendimento, sua avaliação alimenta a reputação do profissional na plataforma.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SEÇÃO SEGURANÇA & LGPD (Seções 5 e 6 do documento) -->
+          <section id="seguranca" class="bg-zelo-petrol py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-t border-zelo-petrolBorder">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div class="lg:col-span-6 space-y-5">
+                <span class="text-xs font-bold tracking-[0.18em] uppercase text-zelo-mint">PRIVACY BY DESIGN & SEGURANÇA</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
+                  Proteção pensada desde a primeira tela até o banco de dados
+                </h2>
+                <p class="text-slate-300 text-base leading-relaxed">
+                  Diferente de plataformas generalistas, o ZELO+ trata informações sobre a saúde de idosos e crianças. Por isso, aplicamos rigorosamente a <strong>LGPD (Lei nº 13.709/2018)</strong> e protocolos de segurança da informação.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <div class="bg-zelo-petrolCard border border-zelo-petrolBorder rounded-2xl p-4">
+                    <i class="fa-solid fa-id-card-clip text-zelo-cream text-xl mb-2"></i>
+                    <h4 class="font-bold text-white text-sm">Checagem de COREN e CPF</h4>
+                    <p class="text-xs text-slate-400 mt-1">Nenhum perfil é publicado sem validação de identidade, antecedentes e registros de classe.</p>
+                  </div>
+                  <div class="bg-zelo-petrolCard border border-zelo-petrolBorder rounded-2xl p-4">
+                    <i class="fa-solid fa-eye-slash text-zelo-cream text-xl mb-2"></i>
+                    <h4 class="font-bold text-white text-sm">Contato Protegido</h4>
+                    <p class="text-xs text-slate-400 mt-1">Endereço completo e telefone não ficam públicos no pedido; são liberados apenas sob interesse.</p>
+                  </div>
+                  <div class="bg-zelo-petrolCard border border-zelo-petrolBorder rounded-2xl p-4">
+                    <i class="fa-solid fa-key text-zelo-cream text-xl mb-2"></i>
+                    <h4 class="font-bold text-white text-sm">Criptografia e Hash</h4>
+                    <p class="text-xs text-slate-400 mt-1">Senhas armazenadas com hash criptográfico e dados sensíveis de saúde protegidos em repouso.</p>
+                  </div>
+                  <div class="bg-zelo-petrolCard border border-zelo-petrolBorder rounded-2xl p-4">
+                    <i class="fa-solid fa-scale-balanced text-zelo-cream text-xl mb-2"></i>
+                    <h4 class="font-bold text-white text-sm">Direitos do Titular</h4>
+                    <p class="text-xs text-slate-400 mt-1">Portabilidade, acesso, correção e revogação de consentimento a um clique em "Minha conta".</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card Para Profissionais (CTA GetNinjas Pro) -->
+              <div id="para-profissionais" class="lg:col-span-6">
+                <div class="bg-gradient-to-br from-zelo-tealDark to-zelo-teal rounded-3xl p-8 sm:p-10 border border-zelo-cream/30 shadow-2xl">
+                  <span class="inline-block px-3 py-1 rounded-full bg-zelo-cream text-zelo-petrol text-xs font-extrabold uppercase tracking-wider mb-4">
+                    Para Profissionais de Cuidado
+                  </span>
+                  <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight">
+                    Conquiste clientes na sua região e valorize sua formação profissional
+                  </h3>
+                  <p class="text-white/90 text-sm sm:text-base mt-3 leading-relaxed">
+                    No ZELO+, sua certificação é seu maior diferencial. Receba notificações de famílias próximas, escolha as melhores oportunidades e negocie 100% do valor do seu serviço diretamente com o cliente.
+                  </p>
+                  <ul class="space-y-2.5 mt-5 text-sm text-white">
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check-circle text-zelo-cream"></i> Sem mensalidade obrigatória para receber alertas de vagas</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check-circle text-zelo-cream"></i> Libere apenas o contato dos pedidos que combinam com sua agenda</li>
+                    <li class="flex items-center gap-2.5"><i class="fa-solid fa-check-circle text-zelo-cream"></i> Selo de Profissional Verificado que aumenta sua taxa de contratação</li>
+                  </ul>
+                  <div class="mt-7 flex flex-wrap gap-3">
+                    <button onclick="openRegisterWithRole('profissional')" class="btn-cream px-7 py-3.5 rounded-full text-base shadow-lg">
+                      Cadastrar como profissional
+                    </button>
+                    <button onclick="quickDemoLogin('profissional')" class="px-6 py-3.5 rounded-full bg-zelo-petrol/60 hover:bg-zelo-petrol text-white font-semibold text-sm border border-white/20 transition">
+                      Testar painel do profissional
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function handleQuickOrderSubmit(e) {
+      e.preventDefault();
+      const categoria = document.getElementById('quick-category').value;
+      const cep = document.getElementById('quick-cep').value;
+      const data = document.getElementById('quick-date').value;
+
+      db.pendingQuickOrder = { categoria, cep, data };
+      selectedCategoryOrder = categoria;
+      saveDatabase();
+
+      if (db.currentUser) {
+        db.currentUser.perfilAtivo = 'cliente';
+        clientActiveTab = 'novo-pedido';
+        saveDatabase();
+        showToast('Dados do pedido carregados no seu painel!', 'success');
+        navigateTo('dashboard');
+      } else {
+        showToast('Pedido pré-preenchido! Crie sua conta ou entre para finalizar.', 'info');
+        registerRole = 'cliente';
+        navigateTo('register');
+      }
+    }
+
+    function startQuickOrderWithCategory(categoria) {
+      selectedCategoryOrder = categoria;
+      db.pendingQuickOrder = { categoria, cep: '18600-000', data: '2026-11-20' };
+      saveDatabase();
+      if (db.currentUser) {
+        db.currentUser.perfilAtivo = 'cliente';
+        clientActiveTab = 'novo-pedido';
+        navigateTo('dashboard');
+      } else {
+        registerRole = 'cliente';
+        navigateTo('register');
+      }
+    }
+
+    function openCatalogFromHome() {
+      if (!db.currentUser) {
+        db.currentUser = { id_usuario: 1, perfilAtivo: 'cliente' };
+        saveDatabase();
+      } else {
+        db.currentUser.perfilAtivo = 'cliente';
+        saveDatabase();
+      }
+      clientActiveTab = 'profissionais';
+      navigateTo('dashboard');
+    }
+
+    function openRegisterWithRole(role) {
+      registerRole = role;
+      navigateTo('register');
+    }
+
+    // ============================================================================
+    // TELA 2: CADASTRO (Fiel à Figura 8 - Seção 4.2.1)
+    // ============================================================================
+    function renderRegister() {
+      return `
+        <section class="min-h-[calc(100vh-5rem)] bg-gradient-to-b from-zelo-tealDark to-zelo-teal py-12 px-4 flex flex-col items-center justify-center fade-in">
+          <div class="w-full max-w-md text-center space-y-5">
+            <div>
+              <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-zelo-cream leading-tight">
+                Sua primeira<br/>vez por aqui?
+              </h1>
+              <div class="h-0.5 bg-zelo-cream/50 w-full my-4"></div>
+              <p class="text-white/95 font-medium text-base">
+                Que tal criarmos uma conta?
+              </p>
+            </div>
+
+            <!-- Seletor Pill "Preciso de cuidado" vs "Sou profissional" (Fig. 8 / RF03) -->
+            <div class="bg-zelo-tealDark/80 p-1.5 rounded-full inline-flex w-full border border-white/15 shadow-inner">
+              <button type="button" onclick="setRegisterRole('cliente')" class="flex-1 py-2.5 px-4 rounded-full text-sm sm:text-base font-bold transition ${registerRole === 'cliente' ? 'bg-zelo-cream text-zelo-petrol shadow' : 'text-white hover:text-zelo-cream'}">
+                Preciso de cuidado
+              </button>
+              <button type="button" onclick="setRegisterRole('profissional')" class="flex-1 py-2.5 px-4 rounded-full text-sm sm:text-base font-bold transition ${registerRole === 'profissional' ? 'bg-zelo-cream text-zelo-petrol shadow' : 'text-white hover:text-zelo-cream'}">
+                Sou profissional
+              </button>
+            </div>
+
+            <form onsubmit="handleRegisterSubmit(event)" class="space-y-3.5 text-left">
+              <div>
+                <label class="sr-only" for="reg-email">Email ou número de celular</label>
+                <input id="reg-email" type="text" required placeholder="Email ou número de celular"
+                  class="w-full input-pill bg-white text-zelo-petrol placeholder-slate-400 shadow-md" />
+              </div>
+
+              <div class="relative">
+                <label class="sr-only" for="reg-senha">Senha (mínimo 6 caracteres)</label>
+                <input id="reg-senha" type="password" minlength="6" required placeholder="Senha (mínimo 6 caracteres)"
+                  class="w-full input-pill bg-white text-zelo-petrol placeholder-slate-400 shadow-md pr-12" />
+                <button type="button" onclick="togglePasswordVisibility('reg-senha', this)" aria-label="Mostrar ou ocultar senha"
+                  class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-zelo-petrol p-1">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+
+              <div>
+                <label class="sr-only" for="reg-nome">Nome completo</label>
+                <input id="reg-nome" type="text" required placeholder="Nome completo"
+                  class="w-full input-pill bg-white text-zelo-petrol placeholder-slate-400 shadow-md" />
+              </div>
+
+              <div>
+                <label class="sr-only" for="reg-cpf">CPF</label>
+                <input id="reg-cpf" type="text" inputmode="numeric" required placeholder="CPF (ex: 000.000.000-00)"
+                  oninput="this.value = maskCPF(this.value)"
+                  class="w-full input-pill bg-white text-zelo-petrol placeholder-slate-400 shadow-md" />
+              </div>
+
+              ${registerRole === 'profissional' ? `
+                <div class="bg-zelo-petrol/40 border border-zelo-cream/30 rounded-2xl p-3.5 text-xs text-white space-y-2">
+                  <p class="font-bold text-zelo-cream"><i class="fa-solid fa-user-nurse mr-1"></i> Especialidade principal (Verificação obrigatória):</p>
+                  <select id="reg-especialidade" class="w-full rounded-xl bg-white text-zelo-petrol px-3 py-2 text-sm font-medium">
+                    ${CATEGORIES.map(c => `<option value="${c.nome}">${c.nome}</option>`).join('')}
+                  </select>
+                </div>
+              ` : ''}
+
+              <!-- Consentimento LGPD Opt-in (Seção 6) -->
+              <label class="flex items-start gap-2.5 text-xs text-white/90 pt-1 cursor-pointer select-none">
+                <input type="checkbox" required checked class="mt-0.5 w-4 h-4 rounded accent-zelo-cream" />
+                <span>
+                  Concordo com a <button type="button" onclick="openLgpdModal()" class="underline text-zelo-cream font-semibold">Política de Privacidade (LGPD)</button> e autorizo o tratamento seguro dos meus dados para verificação e intermediação de cuidados.
+                </span>
+              </label>
+
+              <button type="submit" class="w-full btn-cream py-3.5 rounded-full text-base sm:text-lg shadow-lg mt-2">
+                Continuar
+              </button>
+            </form>
+
+            <div class="pt-1 space-y-4">
+              <p class="text-xs text-white/80">Você poderá alterar o perfil a qualquer momento nas configurações.</p>
+              <button onclick="navigateTo('login')" class="text-white underline font-semibold text-sm hover:text-zelo-cream transition">
+                Já tenho conta
+              </button>
+
+              <!-- Logo inferior conforme Fig. 8 -->
+              <div class="pt-2 flex justify-center">
+                <span class="font-display font-extrabold text-2xl text-zelo-cream tracking-tight">ZELO+</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function setRegisterRole(role) {
+      registerRole = role;
+      renderApp();
+    }
+
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      const icon = btn.querySelector('i');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.replace('fa-eye', 'fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.replace('fa-eye-slash', 'fa-eye');
+      }
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const contact = document.getElementById('reg-email').value.trim();
+      const senha = document.getElementById('reg-senha').value;
+      const nome = document.getElementById('reg-nome').value.trim();
+      const cpf = document.getElementById('reg-cpf').value.trim();
+
+      if (cpf.replace(/\D/g, '').length < 11) {
+        showToast('Por favor, informe um CPF válido com 11 dígitos.', 'error');
+        return;
+      }
+
+      const newId = Date.now();
+      const isEmail = contact.includes('@');
+
+      const newUser = {
+        id_usuario: newId,
+        nome,
+        email: isEmail ? contact : `${nome.toLowerCase().split(' ')[0]}@zeloplus.com.br`,
+        telefone: !isEmail ? contact : '(14) 99700-0000',
+        senha_hash: 'sha256$' + btoa(senha).slice(0, 24),
+        cpf,
+        data_cadastro: new Date().toISOString().slice(0, 10),
+        status: 'ativo',
+        tipo_inicial: registerRole,
+        endereco: 'Centro',
+        cidade: 'Botucatu',
+        cep: db.pendingQuickOrder?.cep || '18600-000',
+        lgpd_consentimento: true,
+        lgpd_data: new Date().toLocaleString('pt-BR')
+      };
+
+      db.usuarios.push(newUser);
+
+      if (registerRole === 'profissional') {
+        const esp = document.getElementById('reg-especialidade')?.value || 'Serviços para idosos';
+        db.profissionais.push({
+          id_profissional: newId + 1,
+          id_usuario: newId,
+          titulo: `Profissional Verificado • ${esp}`,
+          descricao_perfil: 'Profissional cadastrado no ZELO+. Comprometido com atendimento humanizado, pontualidade e segurança familiar.',
+          cidade_atuacao: 'Botucatu',
+          raio_atendimento: 20,
+          status_verificacao: 'Aprovado',
+          especialidades: [esp],
+          valor_hora: 'R$ 35/hora',
+          moedas_saldo: 60,
+          certificacoes: [
+            { tipo: 'Identidade e CPF Validados', numero_registro: cpf, orgao_emissor: 'Receita Federal', status: 'Verificado' },
+            { tipo: 'Antecedentes Criminais', numero_registro: 'VALIDADO-2026', orgao_emissor: 'SSP-SP', status: 'Verificado' }
+          ]
+        });
+      }
+
+      db.currentUser = { id_usuario: newId, perfilAtivo: registerRole };
+      clientActiveTab = 'novo-pedido';
+      proActiveTab = 'oportunidades';
+      saveDatabase();
+
+      showToast(`Bem-vindo(a) ao ZELO+, ${nome.split(' ')[0]}! Conta criada com proteção LGPD.`, 'success');
+      navigateTo('dashboard');
+    }
+
+    // ============================================================================
+    // TELA 3: LOGIN (Fiel à Figura 9 - Seção 4.2.2)
+    // ============================================================================
+    function renderLogin() {
+      return `
+        <section class="min-h-[calc(100vh-5rem)] bg-gradient-to-b from-zelo-tealDark to-zelo-teal py-12 px-4 flex flex-col items-center justify-center fade-in">
+          <div class="w-full max-w-md text-center space-y-5">
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-zelo-cream">
+              Realize seu login abaixo!
+            </h1>
+
+            <form onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
+              <div>
+                <label class="sr-only" for="login-identity">Email ou número de celular</label>
+                <input id="login-identity" type="text" required placeholder="Email ou número de celular"
+                  value="helena.martins@email.com"
+                  class="w-full input-pill bg-white text-zelo-petrol placeholder-slate-400 shadow-md" />
+              </div>
+
+              <div class="relative">
+                <label class="sr-only" for="login-password">Senha</label>
+                <input id="login-password" type="password" required placeholder="Senha"
+                  value="123456"
+                  class="w-full input-pill bg-white text-zelo-petrol placeholder-slate-400 shadow-md pr-12" />
+                <button type="button" onclick="togglePasswordVisibility('login-password', this)" aria-label="Mostrar senha"
+                  class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-zelo-petrol p-1">
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+
+              <!-- Login Social OAuth Simulado (Google, Apple, Facebook - Fig. 9 / RF04) -->
+              <div class="flex items-center justify-center gap-4 py-2">
+                <button type="button" onclick="handleSocialLogin('Google')" title="Entrar com Google (OAuth 2.0)"
+                  class="w-11 h-11 rounded-full bg-white text-slate-800 shadow-md flex items-center justify-center hover:scale-105 transition font-bold text-lg">
+                  <i class="fa-brands fa-google text-red-500"></i>
+                </button>
+                <button type="button" onclick="handleSocialLogin('Apple')" title="Entrar com Apple ID"
+                  class="w-11 h-11 rounded-full bg-slate-500/80 text-white shadow-md flex items-center justify-center hover:scale-105 transition text-lg">
+                  <i class="fa-brands fa-apple"></i>
+                </button>
+                <button type="button" onclick="handleSocialLogin('Facebook')" title="Entrar com Facebook"
+                  class="w-11 h-11 rounded-full bg-[#1877F2] text-white shadow-md flex items-center justify-center hover:scale-105 transition text-lg">
+                  <i class="fa-brands fa-facebook-f"></i>
+                </button>
+              </div>
+
+              <button type="submit" class="w-full btn-cream py-3.5 rounded-full text-base sm:text-lg shadow-lg">
+                Continuar
+              </button>
+            </form>
+
+            <div>
+              <button onclick="openForgotPasswordModal()" class="text-white/95 underline text-sm hover:text-zelo-cream transition">
+                Esqueci minha senha
+              </button>
+            </div>
+
+            <div class="pt-3 space-y-3">
+              <h2 class="font-display font-bold text-xl text-zelo-cream">
+                Deseja criar uma conta?
+              </h2>
+              <button onclick="navigateTo('register')" class="w-full bg-white hover:bg-slate-100 text-zelo-petrol font-semibold py-3.5 rounded-full text-base shadow-md transition">
+                Cadastre-se agora!
+              </button>
+            </div>
+
+            <div class="pt-2">
+              <span class="font-display font-extrabold text-2xl text-zelo-cream tracking-tight">ZELO+</span>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const identity = document.getElementById('login-identity').value.trim().toLowerCase();
+      const found = db.usuarios.find(u =>
+        u.email.toLowerCase() === identity || u.telefone.replace(/\D/g, '') === identity.replace(/\D/g, '')
+      );
+
+      if (found) {
+        db.currentUser = {
+          id_usuario: found.id_usuario,
+          perfilAtivo: found.tipo_inicial || 'cliente'
+        };
+        saveDatabase();
+        showToast(`Autenticação 2FA validada! Bem-vindo(a), ${found.nome}.`, 'success');
+        navigateTo('dashboard');
+      } else {
+        // Fallback amigável para qualquer e-mail digitado na demonstração
+        db.currentUser = { id_usuario: 1, perfilAtivo: 'cliente' };
+        saveDatabase();
+        showToast('Login realizado no ambiente de demonstração (Helena Martins).', 'info');
+        navigateTo('dashboard');
+      }
+    }
+
+    function handleSocialLogin(provider) {
+      db.currentUser = { id_usuario: 1, perfilAtivo: 'cliente' };
+      saveDatabase();
+      showToast(`Autenticado via ${provider} OAuth 2.0 com sucesso!`, 'success');
+      navigateTo('dashboard');
+    }
+
+    // ============================================================================
+    // TELA 4: PAINEL LOGADO (CLIENTE FIG. 11 & PROFISSIONAL MARKETPLACE)
+    // ============================================================================
+    function renderDashboard() {
+      if (!db.currentUser) {
+        navigateTo('login');
+        return '';
+      }
+
+      const user = getUsuarioById(db.currentUser.id_usuario);
+      if (!user) {
+        logoutUser();
+        return '';
+      }
+
+      if (db.currentUser.perfilAtivo === 'cliente') {
+        return renderClientDashboard(user);
+      } else {
+        return renderProfessionalDashboard(user);
+      }
+    }
+
+    // ----------------------------------------------------------------------------
+    // 4A. PAINEL DO CLIENTE (Fiel à Figura 11 - Tema Escuro #0D2227)
+    // ----------------------------------------------------------------------------
+    function renderClientDashboard(user) {
+      const meusPedidos = db.pedidos.filter(p => p.id_cliente === user.id_usuario);
+
+      return `
+        <section class="min-h-[calc(100vh-5rem)] bg-zelo-petrol text-white py-8 sm:py-10 px-4 sm:px-6 lg:px-8 border-t-2 border-zelo-cream/50 fade-in">
+          <div class="max-w-5xl mx-auto">
+            
+            <!-- Saudação e Barra de Abas em Pílula (Fiel à Fig. 11) -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button onclick="setClientTab('novo-pedido')" class="tab-pill ${clientActiveTab === 'novo-pedido' ? 'active' : ''}">
+                  Novo pedido
+                </button>
+                <button onclick="setClientTab('meus-pedidos')" class="tab-pill ${clientActiveTab === 'meus-pedidos' ? 'active' : ''} flex items-center gap-2">
+                  <span>Meus pedidos</span>
+                  <span class="px-2 py-0.5 text-xs rounded-full ${clientActiveTab === 'meus-pedidos' ? 'bg-zelo-petrol text-white' : 'bg-zelo-teal text-white'}">
+                    ${meusPedidos.length}
+                  </span>
+                </button>
+                <button onclick="setClientTab('profissionais')" class="tab-pill ${clientActiveTab === 'profissionais' ? 'active' : ''}">
+                  Profissionais
+                </button>
+                <button onclick="setClientTab('minha-conta')" class="tab-pill ${clientActiveTab === 'minha-conta' ? 'active' : ''}">
+                  Minha conta
+                </button>
+              </div>
+
+              <div class="text-xs text-slate-400 flex items-center gap-2">
+                <i class="fa-solid fa-circle-user text-zelo-cream text-base"></i>
+                <span>Olá, <strong class="text-white">${user.nome}</strong></span>
+              </div>
+            </div>
+
+            <!-- CONTEÚDO DA ABA ATIVA DO CLIENTE -->
+            ${clientActiveTab === 'novo-pedido' ? renderClientNewOrderTab(user) : ''}
+            ${clientActiveTab === 'meus-pedidos' ? renderClientMyOrdersTab(user, meusPedidos) : ''}
+            ${clientActiveTab === 'profissionais' ? renderClientProfessionalsTab() : ''}
+            ${clientActiveTab === 'minha-conta' ? renderClientAccountTab(user) : ''}
+
+          </div>
+        </section>
+      `;
+    }
+
+    function setClientTab(tab) {
+      clientActiveTab = tab;
+      renderApp();
+    }
+
+    // Aba 1: "Novo pedido" (Idêntica à Figura 11 do documento)
+    function renderClientNewOrderTab(user) {
+      const preCep = db.pendingQuickOrder?.cep || user.cep || '18600-000';
+      const preDate = db.pendingQuickOrder?.data || '2026-11-20';
+
+      return `
+        <div class="bg-[#0F272D] border border-zelo-petrolBorder rounded-[26px] p-6 sm:p-8 shadow-2xl fade-in">
+          <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-6">
+            O que você procura?
+          </h1>
+
+          <!-- 5 Cards Visuais de Categoria (Fiel à Fig. 11) -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5 mb-7">
+            ${CATEGORIES.map(cat => {
+              const isSelected = selectedCategoryOrder === cat.nome;
+              return `
+                <div onclick="selectOrderCategory('${cat.nome}')" class="cat-card p-3 flex flex-col items-center text-center ${isSelected ? 'active' : ''}">
+                  <div class="w-full h-20 bg-white rounded-2xl flex items-center justify-center mb-2.5 shadow-sm">
+                    ${cat.iconSvg}
+                  </div>
+                  <span class="text-xs sm:text-sm font-bold text-white leading-tight">
+                    ${cat.nome}
+                  </span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Formulário Completo Mapeado à Tabela PEDIDO (Seção 4.2.4) -->
+          <form onsubmit="handleCreateOrderSubmit(event)" class="space-y-5">
+            <!-- Linha 1: Data, Horário, Frequência -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label for="order-date" class="block text-sm font-semibold text-slate-200 mb-1.5">Escolha uma data</label>
+                <input id="order-date" type="date" value="${preDate}" required class="w-full input-dark" />
+              </div>
+
+              <div>
+                <label for="order-time" class="block text-sm font-semibold text-slate-200 mb-1.5">Escolha um horário</label>
+                <input id="order-time" type="time" value="08:00" required class="w-full input-dark" />
+              </div>
+
+              <div>
+                <label for="order-freq" class="block text-sm font-semibold text-slate-200 mb-1.5">Frequência</label>
+                <select id="order-freq" class="w-full input-dark">
+                  <option value="Uma vez">Uma vez</option>
+                  <option value="Semanal">Semanal</option>
+                  <option value="Diária">Diária</option>
+                  <option value="Mensal">Mensal</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Linha 2: CEP, Cidade, Período -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label for="order-cep" class="block text-sm font-semibold text-slate-200 mb-1.5">CEP</label>
+                <input id="order-cep" type="text" inputmode="numeric" value="${preCep}" placeholder="18600-000"
+                  oninput="this.value = maskCEP(this.value); autoFillCityByCep(this.value, 'order-city')"
+                  required class="w-full input-dark" />
+              </div>
+
+              <div>
+                <label for="order-city" class="block text-sm font-semibold text-slate-200 mb-1.5">Cidade</label>
+                <input id="order-city" type="text" value="${user.cidade || 'Botucatu'}" placeholder="Botucatu"
+                  required class="w-full input-dark" />
+              </div>
+
+              <div>
+                <label for="order-period" class="block text-sm font-semibold text-slate-200 mb-1.5">Período</label>
+                <select id="order-period" class="w-full input-dark">
+                  <option value="Manhã">Manhã</option>
+                  <option value="Tarde">Tarde</option>
+                  <option value="Noite">Noite</option>
+                  <option value="Integral (12h/24h)">Integral (12h/24h)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Campo Descrição com Aviso de Dados Sensíveis LGPD (Seção 6) -->
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <label for="order-desc" class="block text-sm font-semibold text-slate-200">
+                  Conte o que a pessoa precisa
+                </label>
+                <span class="text-xs text-zelo-mint flex items-center gap-1">
+                  <i class="fa-solid fa-lock"></i> Dados sensíveis protegidos pela LGPD e ocultos até o interesse
+                </span>
+              </div>
+              <textarea id="order-desc" rows="3" required
+                placeholder="Ex.: minha mãe tem 82 anos, precisa de ajuda no banho e com os remédios das 8h e das 20h."
+                class="w-full input-dark resize-none"></textarea>
+            </div>
+
+            <!-- Botões "Você deseja: Publicar vaga | Solicitar serviço" (Fiel à Fig. 11) -->
+            <div class="pt-1 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <p class="text-sm font-bold text-white mb-2.5">Você deseja:</p>
+                <div class="inline-flex flex-wrap items-center gap-3">
+                  <button type="button" onclick="setOrderMode('Publicar vaga')"
+                    class="px-6 py-3 rounded-full font-bold text-sm transition ${selectedOrderMode === 'Publicar vaga' ? 'bg-zelo-mint text-zelo-petrol shadow-md' : 'bg-zelo-petrolCard text-slate-200 border border-zelo-petrolBorder hover:border-zelo-mint'}">
+                    Publicar vaga
+                  </button>
+                  <button type="button" onclick="setOrderMode('Solicitar serviço')"
+                    class="px-6 py-3 rounded-full font-bold text-sm transition ${selectedOrderMode === 'Solicitar serviço' ? 'bg-zelo-mint text-zelo-petrol shadow-md' : 'bg-zelo-petrolCard text-slate-200 border border-zelo-petrolBorder hover:border-zelo-mint'}">
+                    Solicitar serviço
+                  </button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-cream px-8 py-3.5 rounded-full text-base shadow-lg flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Enviar ${selectedOrderMode.toLowerCase()}</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function selectOrderCategory(catName) {
+      selectedCategoryOrder = catName;
+      renderApp();
+    }
+
+    function setOrderMode(mode) {
+      selectedOrderMode = mode;
+      renderApp();
+    }
+
+    // Cria PEDIDO e executa o Serviço de Matching (Diagrama de Sequência Fig. 4 / RF07, RF08)
+    function handleCreateOrderSubmit(e) {
+      e.preventDefault();
+      const user = getUsuarioById(db.currentUser.id_usuario);
+
+      const newPedido = {
+        id_pedido: Math.floor(5000 + Math.random() * 4999),
+        id_cliente: user.id_usuario,
+        categoria: selectedCategoryOrder,
+        data_atendimento: document.getElementById('order-date').value,
+        horario: document.getElementById('order-time').value,
+        frequencia: document.getElementById('order-freq').value,
+        cep: document.getElementById('order-cep').value,
+        cidade: document.getElementById('order-city').value,
+        periodo: document.getElementById('order-period').value,
+        tipo_publicacao: selectedOrderMode,
+        descricao: document.getElementById('order-desc').value.trim(),
+        data_solicitacao: new Date().toISOString().slice(0, 10),
+        status: 'Aguardando profissionais'
+      };
+
+      db.pedidos.unshift(newPedido);
+      db.pendingQuickOrder = null;
+
+      // Motor de Matching (Fig. 4): relaciona pedido aos profissionais verificados compatíveis na região
+      const compativeis = db.profissionais.filter(pro =>
+        pro.status_verificacao === 'Aprovado' &&
+        (pro.especialidades.includes(newPedido.categoria) || newPedido.categoria === 'Outros')
+      );
+
+      compativeis.forEach((pro, idx) => {
+        db.oportunidades.unshift({
+          id_oportunidade: Date.now() + idx,
+          id_pedido: newPedido.id_pedido,
+          id_profissional: pro.id_profissional,
+          contato_liberado: false,
+          custo_moedas: 15,
+          data_disponibilizacao: newPedido.data_solicitacao,
+          proposta_enviada: null
+        });
+      });
+
+      saveDatabase();
+      clientActiveTab = 'meus-pedidos';
+      showToast(`Pedido #${newPedido.id_pedido} registrado! ${compativeis.length} profissionais verificados em ${newPedido.cidade} foram notificados.`, 'success');
+      renderApp();
+    }
+
+    // Aba 2: "Meus pedidos" (RF11, RF13, RF14, RF15)
+    function renderClientMyOrdersTab(user, meusPedidos) {
+      if (meusPedidos.length === 0) {
+        return `
+          <div class="bg-zelo-petrolCard border border-zelo-petrolBorder rounded-3xl p-10 text-center space-y-4">
+            <i class="fa-solid fa-clipboard-list text-4xl text-zelo-mint"></i>
+            <h2 class="font-display font-bold text-xl">Você ainda não possui pedidos</h2>
+            <p class="text-slate-300 text-sm max-w-md mx-auto">Crie seu primeiro pedido de cuidado e receba contato de profissionais verificados na sua região.</p>
+            <button onclick="setClientTab('novo-pedido')" class="btn-cream px-6 py-3 rounded-full text-sm">Criar novo pedido</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-5 fade-in">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display font-bold text-2xl text-white">Meus pedidos e contratações</h2>
+            <button onclick="setClientTab('novo-pedido')" class="btn-cream px-4 py-2 rounded-full text-xs sm:text-sm">
+              <i class="fa-solid fa-plus mr-1"></i> Novo pedido
+            </button>
+          </div>
+
+          ${meusPedidos.map(ped => {
+            const ops = db.oportunidades.filter(o => o.id_pedido === ped.id_pedido);
+            const interessados = ops.filter(o => o.contato_liberado);
+            const contratacao = db.contratacoes.find(c => c.id_pedido === ped.id_pedido);
+            const avaliacao = contratacao ? db.avaliacoes.find(a => a.id_contratacao === contratacao.id_contratacao) : null;
+
+            const badgeColors = {
+              'Aguardando profissionais': 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+              'Em negociação': 'bg-sky-500/20 text-sky-300 border-sky-500/30',
+              'Contratado': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+              'Concluído': 'bg-purple-500/20 text-purple-300 border-purple-500/30'
+            };
+
+            return `
+              <div class="bg-zelo-petrolCard border border-zelo-petrolBorder rounded-3xl p-6 space-y-4 shadow-lg">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-xs font-bold text-zelo-mint uppercase tracking-wider">Pedido #${ped.id_pedido} • ${ped.tipo_publicacao}</span>
+                      <span class="text-xs font-bold px-3 py-0.5 rounded-full border ${badgeColors[ped.status] || 'bg-slate-700 text-white'}">
+                        ${ped.status}
+                      </span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mt-1">${ped.categoria}</h3>
+                  </div>
+
+                  <div class="text-xs sm:text-sm text-slate-300 bg-zelo-petrol px-3.5 py-2 rounded-xl border border-zelo-petrolBorder">
+                    <i class="fa-regular fa-calendar text-zelo-cream mr-1"></i> ${formatDateBR(ped.data_atendimento)} às ${ped.horario} • ${ped.periodo} (${ped.frequencia})
+                  </div>
+                </div>
+
+                <p class="text-sm text-slate-200 bg-zelo-petrol/70 p-4 rounded-2xl border border-white/5 leading-relaxed">
+                  "${ped.descricao}"
+                </p>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+                  <span><i class="fa-solid fa-location-dot text-zelo-cream mr-1"></i> ${ped.cidade} (CEP ${ped.cep})</span>
+                  <span><i class="fa-solid fa-user-shield text-zelo-mint mr-1"></i> ${ops.length} profissionais notificados • <strong>${interessados.length} interessado(s)</strong></span>
+                </div>
+
+                <!-- Profissionais que liberaram contato ou contratação ativa -->
+                ${contratacao ? `
+                  <div class="bg-emerald-950/50 border border-emerald-500/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                      <p class="text-xs font-bold text-emerald-300 uppercase">Profissional Contratado (RF11)</p>
+                      <p class="font-bold text-white text-base mt-0.5">${getUsuarioById(getProfissionalById(contratacao.id_profissional).id_usuario).nome}</p>
+                      <p class="text-xs text-slate-300 mt-0.5">Início: ${formatDateBR(contratacao.data_inicio)} às ${contratacao.horario} • Valor acordado: R$ ${Number(contratacao.valor_acordado).toFixed(2)}</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <button onclick="openChatModal(${ped.id_pedido})" class="px-4 py-2 rounded-full bg-zelo-teal hover:bg-zelo-tealLight text-white text-xs font-bold transition">
+                        <i class="fa-solid fa-comments mr-1"></i> Chat interno
+                      </button>
+                      ${!avaliacao ? `
+                        <button onclick="openRatingModal(${contratacao.id_contratacao}, ${contratacao.id_profissional}, ${ped.id_pedido})" class="btn-cream px-4 py-2 rounded-full text-xs">
+                          <i class="fa-solid fa-star mr-1"></i> Avaliar atendimento
+                        </button>
+                      ` : `
+                        <span class="px-3 py-1.5 rounded-full bg-zelo-cream/20 text-zelo-cream text-xs font-bold">
+                          <i class="fa-solid fa-star mr-1"></i> Avaliado (${avaliacao.nota}/5)
+                        </span>
+                      `}
+                    </div>
+                  </div>
+                ` : `
+                  <!-- Lista de interessados que liberaram contato -->
+                  <div class="border-t border-white/10 pt-4 space-y-3">
+                    <p class="text-xs font-bold text-zelo-cream uppercase tracking-wider">
+                      Profissionais interessados neste pedido:
+                    </p>
+                    ${interessados.length === 0 ? `
+                      <div class="flex flex-wrap items-center justify-between gap-3 bg-zelo-petrol p-3.5 rounded-2xl border border-zelo-petrolBorder">
+                        <span class="text-xs text-slate-300">Os profissionais da região estão analisando sua solicitação. Você também pode testar a visão do profissional para liberar este contato!</span>
+                        <button onclick="quickDemoLogin('profissional')" class="text-xs font-bold text-zelo-mint hover:underline">
+                          Simular resposta como Profissional →
+                        </button>
+                      </div>
+                    ` : interessados.map(op => {
+                      const pro = getProfissionalById(op.id_profissional);
+                      const proUser = getUsuarioById(pro.id_usuario);
+                      const rating = getProfissionalNotaMedia(pro.id_profissional);
+                      return `
+                        <div class="bg-zelo-petrol border border-zelo-petrolBorder rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                          <div>
+                            <div class="flex items-center gap-2">
+                              <span class="font-bold text-white text-base">${proUser.nome}</span>
+                              <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold">
+                                <i class="fa-solid fa-circle-check mr-1"></i> Verificado
+                              </span>
+                              <span class="text-xs text-zelo-cream font-bold"><i class="fa-solid fa-star"></i> ${rating.media}</span>
+                            </div>
+                            <p class="text-xs text-zelo-mint mt-0.5">${pro.titulo}</p>
+                            ${op.proposta_enviada ? `<p class="text-xs text-slate-300 mt-1.5 italic">"${op.proposta_enviada}"</p>` : ''}
+                          </div>
+
+                          <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button onclick="openProDetailsModal(${pro.id_profissional})" class="px-3.5 py-2 rounded-full bg-zelo-petrolCard hover:bg-white/10 text-white text-xs font-semibold border border-zelo-petrolBorder">
+                              Credenciais
+                            </button>
+                            <button onclick="openChatModal(${ped.id_pedido})" class="px-4 py-2 rounded-full bg-zelo-teal hover:bg-zelo-tealLight text-white text-xs font-bold">
+                              <i class="fa-solid fa-comments mr-1"></i> Chat
+                            </button>
+                            <button onclick="openHireModal(${ped.id_pedido}, ${pro.id_profissional})" class="btn-cream px-4 py-2 rounded-full text-xs">
+                              Confirmar contratação
+                            </button>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                `}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // Aba 3: "Profissionais" (Catálogo de Verificados - RF05, RF12)
+    function renderClientProfessionalsTab() {
+      const lista = db.profissionais.filter(pro =>
+        filterProCategory === 'Todas' || pro.especialidades.includes(filterProCategory)
+      );
+
+      return `
+        <div class="space-y-6 fade-in">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-2xl text-white">Profissionais Verificados na Região</h2>
+              <p class="text-sm text-slate-300">Todos os perfis possuem identidade, antecedentes e registros profissionais checados.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="filter-cat" class="text-xs text-slate-300 font-semibold">Filtrar:</label>
+              <select id="filter-cat" onchange="filterProCategory = this.value; renderApp();" class="input-dark py-2 px-3 text-sm">
+                <option value="Todas" ${filterProCategory === 'Todas' ? 'selected' : ''}>Todas as especialidades</option>
+                ${CATEGORIES.map(c => `<option value="${c.nome}" ${filterProCategory === c.nome ? 'selected' : ''}>${c.nome}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${lista.map(pro => {
+              const user = getUsuarioById(pro.id_usuario);
+              const rating = getProfissionalNotaMedia(pro.id_profissional);
+              return `
+                <div class="bg-zelo-petrolCard border border-zelo-petrolBorder rounded-3xl p-6 flex flex-col justify-between space-y-4">
+                  <div>
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="flex items-center gap-3.5">
+                        <div class="w-14 h-14 rounded-2xl bg-zelo-teal text-zelo-cream font-display font-extrabold text-xl flex items-center justify-center shrink-0">
+                          ${user.nome.split(' ').map(n => n[0]).slice(0,2).join('')}
+                        </div>
+                        <div>
+                          <div class="flex items-center gap-2">
+                            <h3 class="font-display font-bold text-lg text-white">${user.nome}</h3>
+                            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">
+                              <i class="fa-solid fa-shield-check"></i> Verificado
+                            </span>
+                          </div>
+                          <p class="text-xs text-zelo-mint font-semibold">${pro.titulo}</p>
+                          <p class="text-xs text-slate-400 mt-0.5"><i class="fa-solid fa-location-dot text-zelo-cream mr-1"></i> ${pro.cidade_atuacao} (Raio ${pro.raio_atendimento} km)</p>
+                        </div>
+                      </div>
+
+                      <div class="text-right shrink-0">
+                        <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-zelo-cream/15 text-zelo-cream font-bold text-sm">
+                          <i class="fa-solid fa-star"></i> ${rating.media}
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-1">${rating.total} avaliações</p>
+                      </div>
+                    </div>
+
+                    <p class="text-sm text-slate-300 mt-4 leading-relaxed">
+                      ${pro.descricao_perfil}
+                    </p>
+
+                    <div class="mt-4 flex flex-wrap gap-1.5">
+                      ${pro.especialidades.map(esp => `
+                        <span class="text-xs px-2.5 py-1 rounded-full bg-zelo-petrol text-slate-200 border border-zelo-petrolBorder">${esp}</span>
+                      `).join('')}
+                    </div>
+
+                    <div class="mt-4 bg-zelo-petrol/80 rounded-2xl p-3 space-y-1.5 border border-white/5">
+                      <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Documentação & Certificações Checadas:</p>
+                      ${pro.certificacoes.map(c => `
+                        <div class="text-xs text-slate-200 flex items-center justify-between">
+                          <span><i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> ${c.tipo}</span>
+                          <span class="text-slate-400 font-mono text-[11px]">${c.numero_registro}</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-3">
+                    <span class="text-xs font-bold text-zelo-cream">${pro.valor_hora}</span>
+                    <div class="flex items-center gap-2">
+                      <button onclick="openProDetailsModal(${pro.id_profissional})" class="px-4 py-2 rounded-full bg-zelo-petrol hover:bg-white/10 text-white text-xs font-semibold border border-zelo-petrolBorder">
+                        Avaliações
+                      </button>
+                      <button onclick="startQuickOrderWithCategory('${pro.especialidades[0]}')" class="btn-cream px-4 py-2 rounded-full text-xs">
+                        Solicitar atendimento
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // Aba 4: "Minha conta" (RF03 + Direitos do Titular LGPD Seção 6)
+    function renderClientAccountTab(user) {
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 fade-in">
+          <div class="lg:col-span-7 bg-zelo-petrolCard border border-zelo-petrolBorder rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display font-bold text-2xl text-white">Dados Cadastrais</h2>
+              <span class="text-xs px-3 py-1 rounded-full bg-zelo-teal text-white font-semibold">ID Usuário #${user.id_usuario}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div class="bg-zelo-petrol p-4 rounded-2xl border border-zelo-petrolBorder">
+                <span class="text-xs text-slate-400 block">Nome completo</span>
+                <strong class="text-white text-base">${user.nome}</strong>
+              </div>
+              <div class="bg-zelo-petrol p-4 rounded-2xl border border-zelo-petrolBorder">
+                <span class="text-xs text-slate-400 block">CPF (Criptografado em repouso)</span>
+                <strong class="text-white text-base">${user.cpf}</strong>
+              </div>
+              <div class="bg-zelo-petrol p-4 rounded-2xl border border-zelo-petrolBorder">
+                <span class="text-xs text-slate-400 block">E-mail</span>
+                <strong class="text-white">${user.email}</strong>
+              </div>
+              <div class="bg-zelo-petrol p-4 rounded-2xl border border-zelo-petrolBorder">
+                <span class="text-xs text-slate-400 block">Telefone (Protegido)</span>
+                <strong class="text-white">${user.telefone}</strong>
+              </div>
+              <div class="bg-zelo-petrol p-4 rounded-2xl border border-zelo-petrolBorder sm:col-span-2">
+                <span class="text-xs text-slate-400 block">Endereço / Cidade</span>
+                <strong class="text-white">${user.endereco} — ${user.cidade} (CEP ${user.cep})</strong>
+              </div>
+            </div>
+
+            <!-- Alternância de Perfil (RF03) -->
+            <div class="bg-zelo-petrol border border-zelo-cream/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h3 class="font-bold text-white text-sm">Alterar perfil de atuação (RF03)</h3>
+                <p class="text-xs text-slate-300 mt-0.5">Deseja prestar serviços de cuidado na plataforma? Alterne seu perfil a qualquer momento.</p>
+              </div>
+              <button onclick="switchActiveProfile()" class="btn-cream px-5 py-2.5 rounded-full text-xs shrink-0">
+                Mudar para Profissional
+              </button>
+            </div>
+          </div>
+
+          <!-- Painel de Direitos do Titular LGPD (Seção 6) -->
+          <div class="lg:col-span-5 bg-zelo-petrolCard border border-zelo-mint/30 rounded-3xl p-6 sm:p-8 space-y-4">
+            <div class="flex items-center gap-2.5 text-zelo-mint">
+              <i class="fa-solid fa-user-shield text-2xl"></i>
+              <h2 class="font-display font-bold text-xl text-white">Privacidade & Direitos LGPD</h2>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Em conformidade com o Art. 18 da Lei nº 13.709/2018, você possui controle total sobre seus dados pessoais e dados sensíveis informados nos pedidos.
+            </p>
+
+            <div class="bg-zelo-petrol p-3.5 rounded-2xl border border-zelo-petrolBorder text-xs space-y-1">
+              <p class="text-emerald-300 font-bold"><i class="fa-solid fa-check-circle mr-1"></i> Consentimento Ativo</p>
+              <p class="text-slate-400">Registrado em: ${user.lgpd_data || '2026-11-13'}</p>
+              <p class="text-slate-400">Hash de senha: <span class="font-mono">${user.senha_hash.slice(0, 18)}...</span></p>
+            </div>
+
+            <div class="space-y-2.5 pt-2">
+              <button onclick="exportUserDataLGPD(${user.id_usuario})" class="w-full py-3 px-4 rounded-2xl bg-zelo-petrol hover:bg-zelo-teal text-white text-xs font-bold border border-zelo-petrolBorder flex items-center justify-between transition">
+                <span><i class="fa-solid fa-file-export text-zelo-cream mr-2"></i> Exportar meus dados (Portabilidade JSON)</span>
+                <i class="fa-solid fa-download"></i>
+              </button>
+
+              <button onclick="openLgpdModal()" class="w-full py-3 px-4 rounded-2xl bg-zelo-petrol hover:bg-zelo-teal text-white text-xs font-bold border border-zelo-petrolBorder flex items-center justify-between transition">
+                <span><i class="fa-solid fa-book-open text-zelo-mint mr-2"></i> Ler Política de Dados Sensíveis</span>
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+
+              <button onclick="requestAccountDeletion()" class="w-full py-3 px-4 rounded-2xl bg-red-950/40 hover:bg-red-900/60 text-red-200 text-xs font-bold border border-red-800/40 flex items-center justify-between transition">
+                <span><i class="fa-solid fa-trash-can mr-2"></i> Solicitar eliminação de dados (Art. 18, VI)</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ----------------------------------------------------------------------------
+    // 4B. PAINEL DO PROFISSIONAL (Fluxo GetNinjas de Oportunidades - RF09, RF10, RN02)
+    // ----------------------------------------------------------------------------
+    function renderProfessionalDashboard(user) {
+      const pro = getProfissionalByUserId(user.id_usuario);
+      const rating = getProfissionalNotaMedia(pro.id_profissional);
+      const minhasOps = db.oportunidades.filter(o => o.id_profissional === pro.id_profissional);
+      const minhasContratacoes = db.contratacoes.filter(c => c.id_profissional === pro.id_profissional);
+
+      return `
+        <section class="min-h-[calc(100vh-5rem)] bg-zelo-petrol text-white py-8 sm:py-10 px-4 sm:px-6 lg:px-8 border-t-2 border-zelo-cream/50 fade-in">
+          <div class="max-w-5xl mx-auto space-y-6">
+            
+            <!-- Cabeçalho de Status do Profissional -->
+            <div class="bg-gradient-to-r from-zelo-petrolCard to-[#173D47] border border-zelo-petrolBorder rounded-3xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-xl">
+              <div class="flex items-start gap-4">
+                <div class="w-16 h-16 rounded-2xl bg-zelo-cream text-zelo-petrol font-display font-extrabold text-2xl flex items-center justify-center shrink-0">
+                  ${user.nome.split(' ').map(n => n[0]).slice(0,2).join('')}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h1 class="font-display font-extrabold text-xl sm:text-2xl text-white">${user.nome}</h1>
+                    <span class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
+                      <i class="fa-solid fa-shield-check"></i> Perfil Verificado
+                    </span>
+                  </div>
+                  <p class="text-sm text-zelo-mint font-medium mt-0.5">${pro.titulo}</p>
+                  <div class="flex flex-wrap items-center gap-4 text-xs text-slate-300 mt-2">
+                    <span><i class="fa-solid fa-star text-zelo-cream mr-1"></i> Nota: <strong>${rating.media}</strong> (${rating.total} avaliações)</span>
+                    <span><i class="fa-solid fa-location-dot text-zelo-cream mr-1"></i> ${pro.cidade_atuacao} (Raio ${pro.raio_atendimento} km)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Saldo de Moedas ZELO+ (Monetização RN02 / Modelo GetNinjas) -->
+              <div class="bg-zelo-petrol border border-zelo-cream/40 rounded-2xl p-4 flex items-center justify-between md:justify-end gap-4 shrink-0">
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Saldo de Créditos (RN02)</span>
+                  <strong class="font-display font-extrabold text-2xl text-zelo-cream">${pro.moedas_saldo} moedas</strong>
+                </div>
+                <button onclick="addProCredits(${pro.id_profissional})" class="btn-cream px-4 py-2 rounded-full text-xs">
+                  + Recarregar
+                </button>
+              </div>
+            </div>
+
+            <!-- Abas do Profissional -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button onclick="proActiveTab = 'oportunidades'; renderApp();" class="tab-pill ${proActiveTab === 'oportunidades' ? 'active' : ''} flex items-center gap-2">
+                  <span>Oportunidades na região</span>
+                  <span class="px-2 py-0.5 text-xs rounded-full ${proActiveTab === 'oportunidades' ? 'bg-zelo-petrol text-white' : 'bg-zelo-teal text-white'}">${minhasOps.length}</span>
+                </button>
+                <button onclick="proActiveTab = 'atendimentos'; renderApp();" class="tab-pill ${proActiveTab === 'atendimentos' ? 'active' : ''}">
+                  Meus atendimentos (${minhasContratacoes.length})
+                </button>
+                <button onclick="proActiveTab = 'certificacoes'; renderApp();" class="tab-pill ${proActiveTab === 'certificacoes' ? 'active' : ''}">
+                  Certificações & Conta
+                </button>
+              </div>
+
+              <button onclick="switchActiveProfile()" class="text-xs text-zelo-mint hover:underline font-semibold">
+                <i class="fa-solid fa-repeat mr-1"></i> Alternar para visão Cliente
+              </button>
+            </div>
+
+            <!-- ABA 1 PROFISSIONAL: OPORTUNIDADES (RF09, RF10, RN02) -->
+            ${proActiveTab === 'oportunidades' ? `
+              <div class="space-y-4 fade-in">
+                <div class="bg-zelo-petrolCard/60 border border-zelo-petrolBorder rounded-2xl p-4 text-xs text-slate-300 flex items-center gap-3">
+                  <i class="fa-solid fa-lock text-zelo-cream text-lg shrink-0"></i>
+                  <span>
+                    <strong>Privacidade e Modelo de Negócio (RN02):</strong> Para proteger o cliente, o telefone e o endereço completo permanecem ocultos até que você libere o contato utilizando seus créditos.
+                  </span>
+                </div>
+
+                ${minhasOps.map(op => {
+                  const ped = db.pedidos.find(p => p.id_pedido === op.id_pedido);
+                  if (!ped) return '';
+                  const cli = getUsuarioById(ped.id_cliente);
+                  const primeiroNome = cli.nome.split(' ')[0];
+
+                  return `
+                    <div class="bg-zelo-petrolCard border ${op.contato_liberado ? 'border-emerald-500/40' : 'border-zelo-petrolBorder'} rounded-3xl p-6 space-y-4 shadow-lg">
+                      <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                          <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-zelo-cream">${ped.categoria}</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full ${op.contato_liberado ? 'bg-emerald-500/20 text-emerald-300 font-bold' : 'bg-amber-500/20 text-amber-300 font-bold'}">
+                              ${op.contato_liberado ? 'Contato Liberado' : 'Nova Oportunidade'}
+                            </span>
+                          </div>
+                          <h3 class="font-display font-bold text-xl text-white mt-1">
+                            Solicitação de ${op.contato_liberado ? cli.nome : `${primeiroNome} ***.`} • ${ped.cidade}
+                          </h3>
+                        </div>
+
+                        <div class="text-xs text-slate-300 bg-zelo-petrol px-3.5 py-2 rounded-xl border border-zelo-petrolBorder">
+                          <i class="fa-regular fa-calendar text-zelo-cream mr-1"></i> ${formatDateBR(ped.data_atendimento)} • ${ped.horario} (${ped.periodo})
+                        </div>
+                      </div>
+
+                      <p class="text-sm text-slate-200 bg-zelo-petrol p-4 rounded-2xl border border-white/5 leading-relaxed">
+                        "${ped.descricao}"
+                      </p>
+
+                      <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+                        <span><i class="fa-solid fa-repeat text-zelo-mint mr-1"></i> Frequência: ${ped.frequencia}</span>
+                        <span><i class="fa-solid fa-location-dot text-zelo-cream mr-1"></i> Região: ${ped.cidade} (CEP ${ped.cep.slice(0,5)}-***)</span>
+                      </div>
+
+                      ${op.contato_liberado ? `
+                        <div class="bg-emerald-950/50 border border-emerald-500/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                          <div class="space-y-1">
+                            <p class="text-xs font-bold text-emerald-300 uppercase"><i class="fa-solid fa-unlock mr-1"></i> Dados de Contato Desbloqueados</p>
+                            <p class="text-sm text-white font-semibold"><i class="fa-brands fa-whatsapp text-emerald-400 mr-1.5"></i> ${cli.telefone} • ${cli.email}</p>
+                            <p class="text-xs text-slate-300"><i class="fa-solid fa-house mr-1"></i> ${cli.endereco} - ${cli.cidade}</p>
+                          </div>
+                          <div class="flex flex-wrap gap-2">
+                            <button onclick="openChatModal(${ped.id_pedido})" class="btn-cream px-5 py-2.5 rounded-full text-xs flex items-center gap-1.5">
+                              <i class="fa-solid fa-comments"></i> Negociar no Chat Interno
+                            </button>
+                          </div>
+                        </div>
+                      ` : `
+                        <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                          <span class="text-xs text-slate-400">
+                            <i class="fa-solid fa-eye-slash mr-1 text-zelo-cream"></i> Telefone e endereço completo ocultos até a liberação.
+                          </span>
+                          <button onclick="unlockOpportunityContact(${op.id_oportunidade})" class="btn-cream px-6 py-3 rounded-full text-sm shadow-lg flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-unlock-keyhole"></i>
+                            <span>Liberar contato (${op.custo_moedas} moedas)</span>
+                          </button>
+                        </div>
+                      `}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+
+            <!-- ABA 2 PROFISSIONAL: MEUS ATENDIMENTOS & REPUTAÇÃO -->
+            ${proActiveTab === 'atendimentos' ? `
+              <div class="space-y-5 fade-in">
+                <h2 class="font-display font-bold text-2xl text-white">Atendimentos Confirmados e Avaliações</h2>
+                ${minhasContratacoes.length === 0 ? `
+                  <div class="bg-zelo-petrolCard border border-zelo-petrolBorder rounded-3xl p-8 text-center text-slate-300 text-sm">
+                    Nenhuma contratação confirmada ainda. Libere contatos nas oportunidades e negocie pelo chat!
+                  </div>
+                ` : minhasContratacoes.map(cont => {
+                  const ped = db.pedidos.find(p => p.id_pedido === cont.id_pedido);
+                  const cli = getUsuarioById(ped.id_cliente);
+                  return `
+                    <div class="bg-zelo-petrolCard border border-zelo-petrolBorder rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">${cont.status}</span>
+                        <h3 class="font-bold text-lg text-white mt-1">${ped.categoria} — Cliente: ${cli.nome}</h3>
+                        <p class="text-xs text-slate-300 mt-1">Data: ${formatDateBR(cont.data_inicio)} às ${cont.horario} • ${cont.recorrencia} • Valor: R$ ${Number(cont.valor_acordado).toFixed(2)}</p>
+                      </div>
+                      <button onclick="openChatModal(${ped.id_pedido})" class="btn-cream px-5 py-2.5 rounded-full text-xs">
+                        Abrir histórico de chat
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+
+                <!-- Avaliações recebidas -->
+                <div class="bg-zelo-petrolCard border border-zelo-petrolBorder rounded-3xl p-6 space-y-4">
+                  <h3 class="font-display font-bold text-lg text-white">Avaliações Recebidas (Reputação RN06)</h3>
+                  ${db.avaliacoes.filter(a => a.id_profissional === pro.id_profissional).map(av => `
+                    <div class="bg-zelo-petrol p-4 rounded-2xl border border-zelo-petrolBorder">
+                      <div class="flex items-center justify-between">
+                        <strong class="text-sm text-white">${av.autor_nome}</strong>
+                        <span class="text-zelo-cream text-xs font-bold">${'★'.repeat(av.nota)} (${av.nota}.0)</span>
+                      </div>
+                      <p class="text-xs text-slate-300 mt-1.5">"${av.comentario}"</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- ABA 3 PROFISSIONAL: CERTIFICAÇÕES & DOCUMENTOS (RF05) -->
+            ${proActiveTab === 'certificacoes' ? `
+              <div class="bg-zelo-petrolCard border border-zelo-petrolBorder rounded-3xl p-6 sm:p-8 space-y-6 fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 class="font-display font-bold text-2xl text-white">Documentação e Certificações (RF05)</h2>
+                    <p class="text-sm text-slate-300">Registros profissionais validados aumentam sua prioridade nas buscas (RN06).</p>
+                  </div>
+                  <button onclick="openAddCertificationModal(${pro.id_profissional})" class="btn-cream px-5 py-2.5 rounded-full text-xs">
+                    + Enviar nova certificação
+                  </button>
+                </div>
+
+                <div class="space-y-3">
+                  ${pro.certificacoes.map(cert => `
+                    <div class="bg-zelo-petrol border border-zelo-petrolBorder rounded-2xl p-4 flex items-center justify-between gap-4">
+                      <div>
+                        <h4 class="font-bold text-white text-sm">${cert.tipo}</h4>
+                        <p class="text-xs text-slate-400">Órgão: ${cert.orgao_emissor} • Registro: <span class="font-mono text-slate-200">${cert.numero_registro}</span></p>
+                      </div>
+                      <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">
+                        <i class="fa-solid fa-circle-check mr-1"></i> ${cert.status}
+                      </span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+          </div>
+        </section>
+      `;
+    }
+
+    function unlockOpportunityContact(id_oportunidade) {
+      const op = db.oportunidades.find(o => o.id_oportunidade === id_oportunidade);
+      if (!op) return;
+      const pro = getProfissionalById(op.id_profissional);
+
+      if (pro.moedas_saldo < op.custo_moedas) {
+        showToast('Saldo insuficiente! Recarregue seus créditos para liberar este contato.', 'error');
+        return;
+      }
+
+      pro.moedas_saldo -= op.custo_moedas;
+      op.contato_liberado = true;
+      op.proposta_enviada = 'Olá! Tenho interesse no atendimento e meus documentos já estão verificados pelo ZELO+.';
+
+      const ped = db.pedidos.find(p => p.id_pedido === op.id_pedido);
+      if (ped && ped.status === 'Aguardando profissionais') {
+        ped.status = 'Em negociação';
+      }
+
+      saveDatabase();
+      showToast(`Contato liberado! (-${op.custo_moedas} moedas). Você já pode conversar com o cliente.`, 'success');
+      renderApp();
+    }
+
+    function addProCredits(id_profissional) {
+      const pro = getProfissionalById(id_profissional);
+      pro.moedas_saldo += 50;
+      saveDatabase();
+      showToast('+50 moedas adicionadas ao seu saldo de demonstração!', 'success');
+      renderApp();
+    }
+
+    // ============================================================================
+    // MODAIS INTERATIVOS (Chat RF15, Contratação RF11, Avaliação RF13, LGPD)
+    // ============================================================================
+    function openModal(htmlContent) {
+      const backdrop = document.getElementById('modal-backdrop');
+      const container = document.getElementById('modal-container');
+      container.innerHTML = htmlContent;
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    // Modal de Chat Interno (RF15)
+    function openChatModal(id_pedido) {
+      const msgs = db.mensagens.filter(m => m.id_pedido === id_pedido);
+      const user = getUsuarioById(db.currentUser.id_usuario);
+
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <div>
+              <span class="text-xs font-bold text-zelo-mint uppercase">Mensageria Segura ZELO+ (RF15)</span>
+              <h3 class="font-display font-bold text-xl text-white">Chat do Pedido #${id_pedido}</h3>
+            </div>
+            <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <div id="chat-messages-box" class="bg-zelo-petrol rounded-2xl p-4 h-64 overflow-y-auto space-y-3 border border-zelo-petrolBorder">
+            ${msgs.length === 0 ? `<p class="text-xs text-slate-400 text-center py-8">Inicie a conversa para combinar horários e valores.</p>` : msgs.map(m => {
+              const isMe = m.remetente_id === user.id_usuario;
+              return `
+                <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+                  <span class="text-[11px] text-slate-400 mb-0.5">${m.remetente_nome} • ${m.data_envio}</span>
+                  <div class="px-4 py-2.5 rounded-2xl text-sm max-w-[85%] ${isMe ? 'bg-zelo-cream text-zelo-petrol font-medium' : 'bg-zelo-petrolCard text-white border border-zelo-petrolBorder'}">
+                    ${m.conteudo}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <form onsubmit="sendChatMessage(event, ${id_pedido})" class="flex gap-2">
+            <input id="chat-input" type="text" required placeholder="Escreva sua mensagem..." class="flex-1 input-dark text-sm" />
+            <button type="submit" class="btn-cream px-5 py-2.5 rounded-2xl text-sm">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      `);
+
+      setTimeout(() => {
+        const box = document.getElementById('chat-messages-box');
+        if (box) box.scrollTop = box.scrollHeight;
+      }, 50);
+    }
+
+    function sendChatMessage(e, id_pedido) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const user = getUsuarioById(db.currentUser.id_usuario);
+      const roleLabel = db.currentUser.perfilAtivo === 'cliente' ? 'Cliente' : 'Profissional';
+
+      db.mensagens.push({
+        id_mensagem: Date.now(),
+        id_pedido,
+        remetente_id: user.id_usuario,
+        remetente_nome: `${user.nome} (${roleLabel})`,
+        conteudo: text,
+        data_envio: 'Agora'
+      });
+      saveDatabase();
+      openChatModal(id_pedido);
+    }
+
+    // Modal de Confirmação de Contratação / Agendamento (RF11)
+    function openHireModal(id_pedido, id_profissional) {
+      const ped = db.pedidos.find(p => p.id_pedido === id_pedido);
+      const pro = getProfissionalById(id_profissional);
+      const proUser = getUsuarioById(pro.id_usuario);
+
+      openModal(`
+        <div class="space-y-5">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <div>
+              <span class="text-xs font-bold text-zelo-cream uppercase">Agendamento Seguro (RF11)</span>
+              <h3 class="font-display font-bold text-xl text-white">Confirmar Contratação</h3>
+            </div>
+            <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <p class="text-sm text-slate-300">
+            Você está formalizando o agendamento do pedido <strong>#${id_pedido}</strong> com o(a) profissional verificado(a) <strong>${proUser.nome}</strong>.
+          </p>
+
+          <form onsubmit="confirmHireSubmit(event, ${id_pedido}, ${id_profissional})" class="space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Data de início</label>
+                <input id="hire-date" type="date" value="${ped.data_atendimento}" required class="w-full input-dark text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-1">Horário</label>
+                <input id="hire-time" type="time" value="${ped.horario}" required class="w-full input-dark text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Valor combinado (R$)</label>
+              <input id="hire-value" type="number" step="0.01" value="180.00" required class="w-full input-dark text-sm" />
+            </div>
+
+            <button type="submit" class="w-full btn-cream py-3.5 rounded-full text-base">
+              Confirmar agendamento
+            </button>
+          </form>
+        </div>
+      `);
+    }
+
+    function confirmHireSubmit(e, id_pedido, id_profissional) {
+      e.preventDefault();
+      const ped = db.pedidos.find(p => p.id_pedido === id_pedido);
+      ped.status = 'Contratado';
+
+      db.contratacoes.push({
+        id_contratacao: Date.now(),
+        id_pedido,
+        id_profissional,
+        data_inicio: document.getElementById('hire-date').value,
+        horario: document.getElementById('hire-time').value,
+        recorrencia: ped.frequencia,
+        valor_acordado: parseFloat(document.getElementById('hire-value').value),
+        status: 'Confirmada'
+      });
+
+      saveDatabase();
+      closeModal();
+      showToast('Contratação confirmada! Após o atendimento você poderá avaliar o profissional.', 'success');
+      renderApp();
+    }
+
+    // Modal de Avaliação Pós-Atendimento (RF13 - Atualiza atributo derivado nota_media)
+    function openRatingModal(id_contratacao, id_profissional, id_pedido) {
+      const proUser = getUsuarioById(getProfissionalById(id_profissional).id_usuario);
+      openModal(`
+        <div class="space-y-5">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <div>
+              <span class="text-xs font-bold text-zelo-cream uppercase">Reputação ZELO+ (RF13)</span>
+              <h3 class="font-display font-bold text-xl text-white">Avaliar ${proUser.nome}</h3>
+            </div>
+            <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <form onsubmit="submitRating(event, ${id_contratacao}, ${id_profissional}, ${id_pedido})" class="space-y-4">
+            <div>
+              <label class="block text-sm font-bold text-slate-200 mb-2">Nota do atendimento (1 a 5 estrelas)</label>
+              <select id="rating-stars" class="w-full input-dark">
+                <option value="5">★★★★★ (5 - Excelente, superou expectativas)</option>
+                <option value="4">★★★★☆ (4 - Muito bom, pontual e atencioso)</option>
+                <option value="3">★★★☆☆ (3 - Regular)</option>
+                <option value="2">★★☆☆☆ (2 - Abaixo do esperado)</option>
+                <option value="1">★☆☆☆☆ (1 - Insatisfeito)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-bold text-slate-200 mb-1.5">Comentário sobre o cuidado prestado</label>
+              <textarea id="rating-comment" rows="3" required placeholder="Conte para outras famílias como foi a experiência..." class="w-full input-dark"></textarea>
+            </div>
+
+            <button type="submit" class="w-full btn-cream py-3.5 rounded-full text-base">
+              Publicar avaliação
+            </button>
+          </form>
+        </div>
+      `);
+    }
+
+    function submitRating(e, id_contratacao, id_profissional, id_pedido) {
+      e.preventDefault();
+      const user = getUsuarioById(db.currentUser.id_usuario);
+      const ped = db.pedidos.find(p => p.id_pedido === id_pedido);
+      if (ped) ped.status = 'Concluído';
+
+      db.avaliacoes.unshift({
+        id_avaliacao: Date.now(),
+        id_contratacao,
+        id_profissional,
+        autor_nome: user.nome,
+        nota: parseInt(document.getElementById('rating-stars').value, 10),
+        comentario: document.getElementById('rating-comment').value.trim(),
+        data_avaliacao: new Date().toISOString().slice(0, 10)
+      });
+
+      saveDatabase();
+      closeModal();
+      showToast('Avaliação registrada! A nota média do profissional foi atualizada.', 'success');
+      renderApp();
+    }
+
+    // Modal de Detalhes do Profissional (RF12)
+    function openProDetailsModal(id_profissional) {
+      const pro = getProfissionalById(id_profissional);
+      const user = getUsuarioById(pro.id_usuario);
+      const rating = getProfissionalNotaMedia(id_profissional);
+      const avals = db.avaliacoes.filter(a => a.id_profissional === id_profissional);
+
+      openModal(`
+        <div class="space-y-5">
+          <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-4">
+            <div>
+              <span class="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">
+                <i class="fa-solid fa-shield-check"></i> Documentação 100% Verificada
+              </span>
+              <h3 class="font-display font-extrabold text-2xl text-white mt-1">${user.nome}</h3>
+              <p class="text-sm text-zelo-mint">${pro.titulo}</p>
+            </div>
+            <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <p class="text-sm text-slate-200 leading-relaxed">${pro.descricao_perfil}</p>
+
+          <div class="bg-zelo-petrol rounded-2xl p-4 space-y-2 border border-zelo-petrolBorder">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-zelo-cream">Certificações e Registros Checados</h4>
+            ${pro.certificacoes.map(c => `
+              <div class="flex items-center justify-between text-xs text-slate-200">
+                <span><i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> ${c.tipo}</span>
+                <span class="font-mono text-slate-400">${c.numero_registro}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="space-y-2.5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-zelo-mint">
+              Avaliações de Famílias (Nota Média: ${rating.media} ★)
+            </h4>
+            ${avals.map(a => `
+              <div class="bg-zelo-petrol p-3.5 rounded-2xl border border-zelo-petrolBorder text-xs">
+                <div class="flex justify-between font-bold text-white">
+                  <span>${a.autor_nome}</span>
+                  <span class="text-zelo-cream">${'★'.repeat(a.nota)}</span>
+                </div>
+                <p class="text-slate-300 mt-1">"${a.comentario}"</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <button onclick="closeModal(); startQuickOrderWithCategory('${pro.especialidades[0]}')" class="w-full btn-cream py-3.5 rounded-full text-sm">
+            Solicitar orçamento para ${pro.especialidades[0]}
+          </button>
+        </div>
+      `);
+    }
+
+    // Modal de Nova Certificação Profissional (RF05)
+    function openAddCertificationModal(id_profissional) {
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <h3 class="font-display font-bold text-xl text-white">Enviar Certificação / Registro</h3>
+            <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <form onsubmit="submitNewCertification(event, ${id_profissional})" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Tipo de Certificação ou Conselho</label>
+              <input id="cert-tipo" type="text" required placeholder="Ex: COREN-SP ou Curso de Primeiros Socorros" class="w-full input-dark text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Número do Registro / Certificado</label>
+              <input id="cert-num" type="text" required placeholder="Ex: COREN-SP 998.120" class="w-full input-dark text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Órgão Emissor</label>
+              <input id="cert-org" type="text" required placeholder="Ex: Conselho Regional de Enfermagem" class="w-full input-dark text-sm" />
+            </div>
+            <button type="submit" class="w-full btn-cream py-3 rounded-full text-sm">Validar e adicionar ao perfil</button>
+          </form>
+        </div>
+      `);
+    }
+
+    function submitNewCertification(e, id_profissional) {
+      e.preventDefault();
+      const pro = getProfissionalById(id_profissional);
+      pro.certificacoes.push({
+        tipo: document.getElementById('cert-tipo').value.trim(),
+        numero_registro: document.getElementById('cert-num').value.trim(),
+        orgao_emissor: document.getElementById('cert-org').value.trim(),
+        status: 'Verificado'
+      });
+      saveDatabase();
+      closeModal();
+      showToast('Certificação validada e incorporada ao seu perfil profissional!', 'success');
+      renderApp();
+    }
+
+    // Modal Esqueci minha senha (RF04 / Seção 5.1)
+    function openForgotPasswordModal() {
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <h3 class="font-display font-bold text-xl text-white">Recuperação Segura de Senha</h3>
+            <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <p class="text-sm text-slate-300">
+            Informe seu e-mail ou celular cadastrado. Enviaremos um token temporário com expiração automática de 15 minutos (Seção 5.1).
+          </p>
+          <form onsubmit="event.preventDefault(); closeModal(); showToast('Token temporário de recuperação enviado com segurança!', 'success');" class="space-y-3">
+            <input type="text" required placeholder="Seu e-mail ou celular" class="w-full input-dark text-sm" />
+            <button type="submit" class="w-full btn-cream py-3 rounded-full text-sm">Enviar código de verificação</button>
+          </form>
+        </div>
+      `);
+    }
+
+    // Modal Política de Privacidade & LGPD (Seção 6)
+    function openLgpdModal() {
+      openModal(`
+        <div class="space-y-4 text-sm text-slate-300 leading-relaxed">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3">
+            <h3 class="font-display font-bold text-xl text-white">Conformidade LGPD (Lei nº 13.709/2018)</h3>
+            <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <p><strong class="text-white">1. Dados Sensíveis de Saúde (Art. 11):</strong> Descrições inseridas no campo "Conte o que a pessoa precisa" são tratadas sob regime rigoroso, com consentimento específico e finalidade exclusiva de encontrar profissionais qualificados.</p>
+          <p><strong class="text-white">2. Titulares Vulneráveis (Idosos e Crianças):</strong> O cadastro realizado por familiares observa o melhor interesse do titular e a minimização de dados.</p>
+          <p><strong class="text-white">3. Compartilhamento Mínimo:</strong> Seu telefone e endereço completo ficam ocultos na vitrine de oportunidades e só são liberados ao profissional verificado que demonstrar interesse.</p>
+          <p><strong class="text-white">4. Encarregado pelo Tratamento (DPO):</strong> Contato direto pelo canal <span class="text-zelo-cream">dpo@zeloplus.com.br</span>.</p>
+          <button onclick="closeModal()" class="w-full btn-cream py-3 rounded-full text-sm mt-2">Entendi</button>
+        </div>
+      `);
+    }
+
+    function exportUserDataLGPD(id_usuario) {
+      const user = getUsuarioById(id_usuario);
+      const pedidos = db.pedidos.filter(p => p.id_cliente === id_usuario);
+      const payload = {
+        plataforma: 'ZELO+ (Portabilidade LGPD Art. 18, V)',
+        data_exportacao: new Date().toISOString(),
+        titular: user,
+        pedidos_registrados: pedidos
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `zelo_plus_dados_titular_${id_usuario}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Arquivo JSON com seus dados exportado conforme Art. 18 da LGPD!', 'success');
+    }
+
+    function requestAccountDeletion() {
+      showToast('Solicitação de eliminação registrada junto ao DPO (Prazo legal LGPD).', 'info');
+    }
+
+    function acceptLgpdCookies() {
+      localStorage.setItem('zelo_lgpd_accepted', '1');
+      document.getElementById('lgpd-cookie-banner').classList.add('hidden');
+    }
+
+    // ============================================================================
+    // INICIALIZAÇÃO GERAL DA SPA
+    // ============================================================================
+    function renderApp() {
+      renderHeader();
+      const root = document.getElementById('app-root');
+      if (currentRoute === 'home') {
+        root.innerHTML = renderHome();
+      } else if (currentRoute === 'register') {
+        root.innerHTML = renderRegister();
+      } else if (currentRoute === 'login') {
+        root.innerHTML = renderLogin();
+      } else if (currentRoute === 'dashboard') {
+        root.innerHTML = renderDashboard();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderApp();
+      if (!localStorage.getItem('zelo_lgpd_accepted')) {
+        setTimeout(() => {
+          document.getElementById('lgpd-cookie-banner').classList.remove('hidden');
+        }, 900);
+      }
+    });
+  </script>
+</body>
+</html>
+```
